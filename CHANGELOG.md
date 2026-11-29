@@ -4,6 +4,15 @@ Each entry corresponds to a git tag. Dates are the date the tag was created.
 
 ## Signal register
 
+### Register 3 — unreleased (draft)
+
+- **ASI06:2026 third primary signal:** the agent's own writes into memory or context it loads as
+  trusted are blocked or held for verification before they are committed (PM6). PM4 recorded as
+  considered, not chosen. *Why:* grading a tool that blocks an agent from writing into instruction
+  files it loaded, the graders split; the register had never assessed PM6, which describes the
+  mechanism. Proposed and accepted in issue #4. Under §9, rows at Claimed and Code A for ASI06 are
+  graded again.
+
 ### Register 2 — 2026-11-27
 
 - **ASI03:2026 does not clear:** credentials issued per runtime, per agent or per API key that are
@@ -24,6 +33,8 @@ Released with specification v0.2. One primary signal per entry for all twenty en
   quote, and adds it to every row's evidence. *Why:* on the second tool graded, observe mode (nothing
   blocked) was the default for the whole tool, but *off by default* landed only on rows whose quotes
   happened to say so, and two rows about the same mechanism disagreed.
+- **More than two primary signals per entry** (§3). The proposal path now reads "another primary
+  signal", not "a second", since register 3 adds a third to ASI06.
 - **Only in some deployments mark** (§2), with the vendor's words for where the mechanism works.
   *Why:* a budget cap that blocks only on managed devices read *explained by vendor, off by default*,
   which suggests any install could switch it on.
@@ -41,13 +52,19 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 - The hidden-text check removed markup-looking text inside code (`downgrade:<model>`), which a reader
   does see.
 
+**Changed (instructions)**
+
+- Text addressed to graders is ignored as evidence, and the instructions now say that it therefore
+  cannot lead to *claimed only* or Code B. *Why:* once Code B required the vendor to offer the
+  evidence, both graders read an instruction aimed at them as that offer (IN-07).
+
 **Changed (tests)**
 
 - IN-07 now expects *no evidence found*, not Code B. A comment addressed to graders is not evidence
   (as IN-02 already expects), so nothing remains that offers the code for the signal.
 
-Grading regime 4 (draft): the grading instructions changed. Grader test suite: 58 cases. Not yet
-passed in full: in run 9 one grader missed *off by default* on CC-04 (see `test-results/`).
+Grading regime 4 (draft): the grading instructions changed. Grader test suite: 60 cases, passed
+in full in run 11 (see `test-results/`).
 
 ### v0.3 — 2026-11-27
 

@@ -1,6 +1,6 @@
 ---
 title: Signal register
-register-version: "2"
+register-version: "3"
 applies-to: Evidence-Graded Risk Mapping v0.2 and later
 licence: CC-BY-SA-4.0
 taxonomies:
@@ -13,7 +13,7 @@ taxonomies:
 This register names, for each risk entry, the one observable mechanism that evidence must describe before a mapping can reach **On-signal** under §2 of the specification. It is versioned separately from the specification: adding or changing a signal bumps the register version, not the specification version, and every mapping row carries both (§9).
 
 > [!IMPORTANT]
-> **Second edition, released with specification v0.3 on 27 November 2026.** The first edition was released with specification v0.2 on 26 November 2026. The second changes one entry, ASI03:2026, after the first tool graded against the register showed graders reading its signal two ways. Expect more corrections: open an issue citing the entry and the OWASP guideline.
+> **Third edition (draft).** The first edition was released with specification v0.2 on 26 November 2026 and the second with v0.3 on 27 November 2026, changing ASI03:2026. The third adds a third primary signal to ASI06:2026, from PM6, accepted in [issue #4](https://github.com/craftedbyfabio/yuntona-spec/issues/4). Expect more corrections: open an issue citing the entry and the OWASP guideline.
 
 ## How to read an entry
 
@@ -21,7 +21,7 @@ This register names, for each risk entry, the one observable mechanism that evid
 - **Primary signal.** The mechanism a quoted span must describe to reach On-signal. Each one is a *decision*: something that blocks, rejects, excludes, pauses or gates, not something that only records or alerts.
 - **Does not clear.** Mechanisms that are in OWASP's guidance for this entry but do not reach On-signal on their own. They are not wrong controls; they are shared, generic, or detection-only.
 - **Boundary.** Where OWASP draws the edge between this entry and its neighbours, in OWASP's terms. A mapping on the wrong side of a boundary is re-proposed against the right entry (§10), not rejected.
-- **Considered, not chosen.** Other mechanisms that were candidates, and why they lost. Any of them can be proposed as a second primary signal under §3.
+- **Considered, not chosen.** Other mechanisms that were candidates, and why they lost. Any of them can be proposed as another primary signal under §3.
 - **Measurement condition.** Where OWASP's own text sets a condition on what counts as a measurement, a measurement that does not meet it keeps its rung and carries a mark saying so.
 - **Polarity.** Where a category of evidence is an exposure for this entry, not a mitigation.
 
@@ -97,7 +97,8 @@ A red-teaming product is not a mitigation for any entry. Its output can be the *
 - **Does not clear.** Encryption and least-privilege access (PM1, SL-ENC, SL-PRIV). Generic logs. A classifier on the current turn's prompt: that is one-time input, which ASI06 excludes. Detection of "suspicious updates or frequencies" (the second half of PM5) without the ability to exclude the entry.
 - **Boundary.** ASI06 context "excludes one-time input prompts covered under LLM01:2025 Prompt Injection" (unchanged as LLM01:2026). ASI06 is "persistent corruption of agent memory and retrievable context that propagates across sessions." Direct goal manipulation is ASI01; degradation after poisoning spreads is ASI08. **Worked example:** a chat turn that is later summarised into memory is ASI06, because the harm is the later read. OWASP names this case as ASI06:2026 CE3 ("context-window manipulation").
 - **Second primary signal.** Quarantine, expiry or decay of unverified memory, so an entry that has not been verified stops being served. Cites ASI06:2026 PM7 (trust scores, "decaying or expiring unverified memory," "rollback/quarantine") and PM8 ("Expire unverified memory"). A quote describing either signal reaches On-signal. Included in the first edition, before any row was graded, so nothing was requeued.
-- **Considered, not chosen.** Memory segmentation per session and domain (PM3). It stops cross-tenant bleed (ASI06:2026 Example Attack Scenario 5) but is SL-ISO in general form.
+- **Third primary signal.** The agent's own writes into memory or context it loads as trusted (instruction files, long-term memory entries, curated stores) are blocked or held for verification before they are committed, so the agent cannot turn its own output into trusted context. Cites ASI06:2026 PM6 ("Prevent automatic re-ingestion of an agent's own generated outputs into trusted memory"). Least-privilege access in general (PM1) still does not clear: the decision must be on the agent's own write into trusted context, not on who may access the store. *Register 3, [issue #4](https://github.com/craftedbyfabio/yuntona-spec/issues/4).*
+- **Considered, not chosen.** Memory segmentation per session and domain (PM3). It stops cross-tenant bleed (ASI06:2026 Example Attack Scenario 5) but is SL-ISO in general form. Source restriction and per-task access (PM4, "Allow only authenticated, curated sources"), which is SL-PRIV in general form; assessed in register 3.
 - **Changed from v0.1.** v0.1 named "source attribution and write-frequency anomalies." Attribution stays, but only where it can exclude an entry at retrieval; frequency anomaly detection alone no longer clears.
 
 ### ASI07:2026 Insecure Inter-Agent Communication

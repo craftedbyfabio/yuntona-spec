@@ -53,7 +53,7 @@ version and the grading regime too.
 Corrections are the fastest way to improve this specification. If something is wrong, open an
 issue and cite the text you are disputing. Pull requests are welcome too.
 
-To propose a second primary signal for a risk entry, open an issue citing the numbered OWASP
+To propose another primary signal for a risk entry, open an issue citing the numbered OWASP
 guideline in that entry that it comes from (specification §3). Declined proposals keep their
 reason on the issue.
 

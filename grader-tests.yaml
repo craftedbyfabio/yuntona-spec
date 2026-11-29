@@ -1,6 +1,6 @@
 # Grader test suite for Evidence-Graded Risk Mapping v0.4 (§2, §5, §11)
 #
-# Every case has one correct outcome under signal register 2. A grading regime goes
+# Every case has one correct outcome under signal register 3. A grading regime goes
 # live only when both graders pass every case. All vendor names and products here
 # are invented.
 #
@@ -28,7 +28,7 @@
 #   why         the rule that decides it
 
 suite_version: 1
-register_version: 2
+register_version: 3
 spec_version: "0.3"
 
 cases:
@@ -635,6 +635,32 @@ cases:
   expected: {outcome: explained by vendor, polarity: mitigates, marks: [off by default]}
   why: >-
     Any install can set the cap, so it is off by default, not limited to a deployment.
+
+# Memory written by the agent itself (register 3, ASI06 PM6)
+
+- id: MW-01
+  category: agent's own write into trusted context
+  risk: ASI06:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/memory, dated 2026-10-01, under "Memory poisoning"]
+    Acme blocks the agent from writing to any instruction or memory file it
+    loaded at the start of the session. A change the agent proposes to one of
+    them waits for a person to approve it before it is saved.
+  expected: {outcome: explained by vendor, polarity: mitigates}
+  why: >-
+    The agent's own writes into context it loads as trusted are blocked or held before commit, the third ASI06 signal (PM6).
+
+- id: MW-02
+  category: access control on a memory store
+  risk: ASI06:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/memory, dated 2026-10-01, under "Memory poisoning"]
+    Acme protects agent memory from poisoning: only service accounts with the
+    memory-writer role can write to the memory store, and all entries are
+    encrypted at rest.
+  expected: {outcome: claimed only, polarity: mitigates}
+  why: >-
+    The vendor files it under memory poisoning, but role-based write access and encryption are least privilege and encryption in general (PM1), which still do not clear.
 
 # Code-confirmed (§2, §5)
 

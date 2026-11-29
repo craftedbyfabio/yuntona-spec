@@ -183,7 +183,7 @@ OWASP's mitigation guidance repeats a handful of controls across nearly every en
 
 So each risk entry carries a **primary signal**: the one mechanism, chosen from that entry's own published guidance and cited to it by number, that a quote must describe to reach On-signal. The signals live in a separate, versioned file, the [signal register](signal-register.md). This section states the rules the register follows.
 
-1. **One primary signal per entry, cited.** A second can be added through the proposal path below. Each signal cites the numbered guideline(s) in the entry it comes from. A signal with no citation is not registered.
+1. **One primary signal per entry, cited.** More can be added through the proposal path below. Each signal cites the numbered guideline(s) in the entry it comes from. A signal with no citation is not registered.
 2. **A decision, not a record.** The signal is something that blocks, rejects, excludes, pauses or gates. Detection that only records or alerts does not qualify, because it does not mitigate on its own.
 3. **Closed against shared lines.** The register lists the shared lines. A quote that states only a shared line never reaches On-signal for any entry. Where a signal names a *specific form* of a shared line (sandboxed execution of agent-generated code for ASI05, enforced spending caps for LLM06), the quote must describe that specific form.
 4. **Boundaries in OWASP's words.** Each entry records where OWASP draws its edge against neighbouring entries, quoted, next to the signal. A mapping on the wrong side is re-proposed against the right entry, not rejected (§10).
@@ -197,9 +197,9 @@ Encryption, generic logging and least-privilege access (PM1) do not clear it. No
 
 The boundary matters most on one case, so it is written in. A chat turn that is later summarised into memory is ASI06, not prompt injection, because the harm is the later read. OWASP names this as an ASI06 example ("context-window manipulation": content injected "so that it is later summarized or persisted in memory"). ASI01 Agent Goal Hijack remains the entry for direct alteration of the agent's goals, including through pre-positioned documents.
 
-### Proposing a second primary signal
+### Proposing another primary signal
 
-One signal per entry deliberately shuts out other mechanisms, and without a way back in the register would be one reader's cut. So a second primary signal can be proposed:
+One signal per entry deliberately shuts out other mechanisms, and without a way back in the register would be one reader's cut. So another primary signal can be proposed:
 
 - by **public issue** on this repository, citing the numbered guideline in the same entry that it comes from;
 - decided in public, with the **reason for rejection** recorded on the issue if it is declined;
@@ -208,6 +208,8 @@ One signal per entry deliberately shuts out other mechanisms, and without a way 
 An open-ended "any reasonable control" clause is not offered. It would let the logging sentence back in.
 
 The register's first edition already has two entries with two primary signals. ASI06 accepts either a decision on the write or read (above) or quarantine, expiry or decay of unverified memory (PM7, PM8), for a tool that never scans the write but stops serving entries that have not been verified. LLM09 accepts either tenant scoping inside the index query (PM1) or per-embedding provenance that lets a compromised batch be invalidated (PM2). Both were added before any row was graded, so nothing had to be requeued. A later addition of the same kind would follow the path above.
+
+Register 3 added the first signal through this path: a third for ASI06, from PM6, for a tool that stops the agent writing its own output into context it loads as trusted ([issue #4](https://github.com/craftedbyfabio/yuntona-spec/issues/4)). Rows at Claimed and Code A for ASI06 are graded again.
 
 ### The same evidence can carry the opposite sign
 
@@ -418,7 +420,7 @@ A register change follows the same logic:
 
 | Register change | Requeue |
 | --- | --- |
-| Second primary signal added | Rows at Claimed and Code A rejects for that entry (they may now be On-signal) |
+| Primary signal added | Rows at Claimed and Code A rejects for that entry (they may now be On-signal) |
 | Primary signal narrowed or withdrawn | Rows at On-signal and above for that entry |
 | Boundary note changed | Rows for that entry and the neighbour named in the note |
 
