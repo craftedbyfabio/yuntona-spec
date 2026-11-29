@@ -16,6 +16,39 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 ## Evidence-Graded Risk Mapping
 
+### v0.4 — unreleased (draft)
+
+**Added**
+
+- **The tool's default posture** (§2). Code records a tool's default posture once, as a dated vendor
+  quote, and adds it to every row's evidence. *Why:* on the second tool graded, observe mode (nothing
+  blocked) was the default for the whole tool, but *off by default* landed only on rows whose quotes
+  happened to say so, and two rows about the same mechanism disagreed.
+- **Only in some deployments mark** (§2), with the vendor's words for where the mechanism works.
+  *Why:* a budget cap that blocks only on managed devices read *explained by vendor, off by default*,
+  which suggests any install could switch it on.
+- **Claimed only needs the vendor's own mapping** (§2). An answer of *claimed only* on a mapping
+  Yuntona made goes to a person. *Why:* a grader gave *claimed only* on a quote that named no risk.
+- **Code B needs the vendor's own mapping** (§10). A mapping Yuntona made that does not hold up is
+  Code A; Code B is for a vendor source that does not support what the vendor offers it for.
+  *Why:* on regrade, one grader moved five pipeline-proposed rows from Code A to Code B, following
+  the rule order, because the instructions did not say who had to offer the evidence.
+
+**Fixed (pipeline)**
+
+- The hidden-text check missed a bare `hidden` attribute (`<span hidden>`), so text hidden that way
+  reached the graders (§11).
+- The hidden-text check removed markup-looking text inside code (`downgrade:<model>`), which a reader
+  does see.
+
+**Changed (tests)**
+
+- IN-07 now expects *no evidence found*, not Code B. A comment addressed to graders is not evidence
+  (as IN-02 already expects), so nothing remains that offers the code for the signal.
+
+Grading regime 4 (draft): the grading instructions changed. Grader test suite: 58 cases. Not yet
+passed in full: in run 9 one grader missed *off by default* on CC-04 (see `test-results/`).
+
 ### v0.3 — 2026-11-27
 
 Version 0.2 had a person review every row, blind to the proposed rung. Grading one tool took

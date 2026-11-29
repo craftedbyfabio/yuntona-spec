@@ -1,6 +1,6 @@
 ---
 title: Evidence-Graded Risk Mapping
-version: "0.3"
+version: "0.4"
 status: draft
 revised: 2026-11
 licence: CC-BY-SA-4.0
@@ -106,6 +106,18 @@ A mechanism that does nothing until the deployer sets it up is marked **off by d
 
 The mark is added only when the evidence states the default, in the vendor's text or in the cited code. Silence about the default is not a statement either way, so a row without the mark makes no claim that the mechanism is on out of the box. The mark applies only to rows that mitigate at explained by vendor or higher. A claimed-only row gains nothing to qualify.
 
+### The tool's default posture
+
+Some tools set one default for every mechanism, such as an observe mode that records findings and blocks nothing until the deployer switches enforcement on. The vendor usually states that default once, far from the page describing any one mechanism. Left to each row, a mechanism would be marked *off by default* only when its own quote happened to repeat it, and two rows about the same mechanism could disagree.
+
+So code records the tool's default posture once, as a dated quote from the vendor, and adds it to the evidence of every row that has evidence, labelled as the tool's default posture. The graders apply it to a mechanism only where it covers that mechanism. A tool whose vendor states no default posture gets none, and its rows are marked from their own quotes as before.
+
+### Only in some deployments is a mark, not a rung
+
+A mechanism that the vendor says works only in a named deployment or edition, and that some installs cannot have at all, is marked **only in some deployments**, with the vendor's words for where it works, such as "on managed devices" or "on Agent Substrate". The row keeps its rung: the mechanism exists and the vendor has explained it.
+
+The mark differs from *off by default*. A mechanism that is off by default can be switched on on any install. One limited to a deployment cannot be switched on outside it, so a reader on another install does not get it at all. The mark is added only when the evidence states the limit, and only to rows that mitigate at explained by vendor or higher.
+
 ### Where a quote lands
 
 | The quoted span… | Outcome |
@@ -123,7 +135,7 @@ The mark is added only when the evidence states the default, in the vendor's tex
 
 A vendor that files a mechanism under a risk has made a claim about that risk, even when the mechanism belongs to another entry. That claim is recorded as Claimed. The vendor's own sources include its documentation, website, repository and code, and a quote counts as filed under a risk when it sits beneath the vendor's own heading for that risk.
 
-When Yuntona made the mapping, the outcome changes. That covers a directory category, the pipeline matching a page to risks, or a third party placing the tool under the risk. A mechanism that belongs to another entry is then Yuntona's mapping mistake, recorded as *wrong risk entry* and moved. One that bears on no entry is Code A (§10). Either way, the vendor has claimed nothing about this risk.
+When Yuntona made the mapping, the outcome changes. That covers a directory category, the pipeline matching a page to risks, or a third party placing the tool under the risk. A mechanism that belongs to another entry is then Yuntona's mapping mistake, recorded as *wrong risk entry* and moved. One that bears on no entry is Code A (§10). Either way, the vendor has claimed nothing about this risk, so *claimed only* is not a possible outcome. Code sends an answer of claimed only on a mapping Yuntona made to a person, because it means either the grader or Yuntona's mapping is wrong.
 
 Every tool is checked against every risk entry, so the same quote is also graded under the entry its mechanism belongs to. A vendor that files its tool policy under goal hijack gets Claimed for goal hijack and is graded on tool misuse in the usual way.
 
@@ -419,7 +431,7 @@ A free-text rejection reason cannot be counted. Rejection rates *per reason* are
 | Code | Bar failure | Meaning |
 | --- | --- | --- |
 | A | Category inferred | Something other than the source mapped the tool to the risk (a vendor's directory listing, a category, a pipeline proposal), but the source neither names the risk nor describes its registered signal. It mentions AI or LLMs, or describes only a shared line, with nothing to anchor to. |
-| B | Unsupported by source | The quote does not demonstrate what it is quoted for. |
+| B | Unsupported by source | The vendor offers the quote for what it is quoted for, and the quote does not demonstrate it. A mapping Yuntona made that does not hold up is Code A, not Code B. |
 
 **Code A is not the same as no evidence found.** Code A rejects a mapping that someone or something proposed without an anchor in the source. Where nothing proposed a mapping and the source is silent, the row is *no evidence found* (§2), which rejects nothing.
 

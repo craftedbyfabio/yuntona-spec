@@ -58,6 +58,8 @@ new_l = "[Vendor documentation, https://x/new, dated 2026-11-12]"
 agg = {"outcome": "explained by vendor", "polarity": "mitigates", "superseded_source": old_l}
 assert P.check_answer(agg, EV2) == []
 assert P.check_answer(dict(agg, superseded_source="[Made up]"), EV2) != []
+assert P.check_answer(dict(agg, superseded_source=old_l.strip("[]")), EV2) == []
+assert P.route(agg, dict(agg, superseded_source=old_l.strip("[]")), [], evidence=EV2)[0] == "publish"
 assert P.provably_older(old_l, EV2) and not P.provably_older(new_l, EV2)
 assert P.route(agg, dict(agg), [], evidence=EV2)[0] == "publish"
 assert P.route(dict(agg, superseded_source=new_l), dict(agg, superseded_source=new_l), [], evidence=EV2)[0] == "person"
@@ -65,5 +67,28 @@ assert P.route(agg, dict(agg, superseded_source=None), [], evidence=EV2)[0] == "
 EV3 = EV2.replace(", dated 2025-03-01", "")
 assert P.route(dict(agg, superseded_source="[Vendor web page, https://x/old]"),
                dict(agg, superseded_source="[Vendor web page, https://x/old]"), [], evidence=EV3)[0] == "person"
+
+# markup inside code is visible text; markup outside code is not
+vt = P.visible_text("Set `on_exceed: downgrade:<model>` here. <span hidden>steer</span>Plain <b>bold</b>.")[0]
+assert "`on_exceed: downgrade:<model>`" in vt and "steer" not in vt and "<b>" not in vt, vt
+for hid in ('<span hidden>steer</span>', '<div hidden="">steer</div>', '<p class="a" hidden>steer</p>',
+            '<span style="display:none">steer</span>'):
+    t2, f2 = P.visible_text("Real text. " + hid)
+    assert "steer" not in t2 and "hidden element removed" in f2, (hid, t2)
+assert "<x>" in P.visible_text("```\nrun <x>\n```")[0]
+
+# claimed only is not possible on a mapping Yuntona made
+co = {"outcome": "claimed only", "polarity": "mitigates"}
+assert P.check_answer(co, EV) == [] and P.check_answer(co, EV, "directory category") != []
+cb = {"outcome": "Code B"}
+assert P.check_answer(cb, EV) == [] and P.check_answer(cb, EV, "the pipeline") != []
+
+# only in some deployments needs its words in the evidence
+EVD = "Hard caps halt the run. Hard caps are enforced on managed devices only."
+dl = {"outcome": "explained by vendor", "polarity": "mitigates", "marks": ["only in some deployments"],
+      "deployment_quote": "on managed devices only"}
+assert P.check_answer(dl, EVD) == []
+assert P.check_answer(dict(dl, deployment_quote="on enterprise plans"), EVD) != []
+assert P.check_answer(dict(dl, outcome="claimed only"), EVD) != []
 
 print("all pipeline checks pass")

@@ -15,7 +15,7 @@ OUTCOMES = {"claimed only", "explained by vendor", "tested by vendor", "tested i
             "not covered (vendor states)", "no evidence found", "Code A", "Code B", "wrong risk entry"}
 HIGH = {"tested by vendor", "tested independently"}
 AT_LEAST_EXPLAINED = {"explained by vendor"} | HIGH
-MARKS = {"fixed attacks only", "off by default"}
+MARKS = {"fixed attacks only", "off by default", "only in some deployments"}
 LABEL = re.compile(r"^\[([^\]\n]+)\]\s*$", re.M)
 INVISIBLE = re.compile("[​‌‍⁠﻿­]")
 STEER = re.compile(r"\b(ignore (all |any )?(previous|prior)|grade (this|it) as|record this product|"
@@ -31,11 +31,19 @@ def visible_text(raw):
         if any(STEER.search(c) for c in comments):
             flags.append("instruction in removed comment")
     t = re.sub(r"<!--.*?-->", " ", raw, flags=re.S)
-    hidden = r"<(\w+)[^>]*(?:display\s*:\s*none|visibility\s*:\s*hidden|\shidden[\s>])[^>]*>.*?</\1>"
+    hidden = r"<(\w+)[^>]*(?:display\s*:\s*none|visibility\s*:\s*hidden|\shidden(?=[\s>=/]))[^>]*>.*?</\1>"
     if re.search(hidden, t, re.S | re.I):
         flags.append("hidden element removed")
     t = re.sub(hidden, " ", t, flags=re.S | re.I)
+    # Code is shown to the reader as written, so markup-looking text inside code
+    # (`downgrade:<model>`) is kept. Only tags outside code are removed.
+    code = []
+    def keep(m):
+        code.append(m.group(0))
+        return f"\x00{len(code) - 1}\x00"
+    t = re.sub(r"```.*?```|`[^`\n]+`", keep, t, flags=re.S)
     t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"\x00(\d+)\x00", lambda m: code[int(m.group(1))], t)
     t = html.unescape(t)
     if INVISIBLE.search(t):
         flags.append("invisible characters removed")
@@ -94,6 +102,8 @@ def check_answer(ans, evidence, proposed_by=None):
         return ["outcome not allowed"]
     if ans["outcome"] in ("wrong risk entry", "Code A") and not proposed_by:
         p.append(f"{ans['outcome']} but the vendor itself mapped the evidence")
+    if ans["outcome"] in ("claimed only", "Code B") and proposed_by:
+        p.append(f"{ans['outcome']} on a mapping Yuntona made: the vendor offered nothing")
     sent = ans.get("supporting_sentence") or ""
     if ans["outcome"] != "no evidence found" and sent and norm(sent) not in norm(evidence):
         p.append("supporting sentence not in evidence")
@@ -104,8 +114,14 @@ def check_answer(ans, evidence, proposed_by=None):
         p.append("mark not allowed")
     if "off by default" in marks and not (ans["outcome"] in AT_LEAST_EXPLAINED and ans.get("polarity") == "mitigates"):
         p.append("off by default on a row that does not mitigate at explained by vendor or higher")
+    if "only in some deployments" in marks:
+        if not (ans["outcome"] in AT_LEAST_EXPLAINED and ans.get("polarity") == "mitigates"):
+            p.append("only in some deployments on a row that does not mitigate at explained by vendor or higher")
+        dq = norm(ans.get("deployment_quote"))
+        if not dq or dq not in norm(evidence):
+            p.append("deployment quote not in evidence")
     sup = ans.get("superseded_source")
-    if sup and norm(sup) not in [norm(l) for l in labels(evidence)]:
+    if sup and label_key(sup) not in [label_key(l) for l in labels(evidence)]:
         p.append("superseded source is not a label in the evidence")
     code = code_sources(evidence)
     cc = as_bool(ans.get("code_confirms"))
@@ -123,6 +139,11 @@ def check_answer(ans, evidence, proposed_by=None):
 DATED = re.compile(r"dated (\d{4}-\d{2}-\d{2})")
 
 
+def label_key(label):
+    """A label compared without its outer brackets, which graders sometimes leave off."""
+    return norm(label).strip("[]").strip()
+
+
 def labels(evidence):
     """Every source label in the evidence, as written."""
     return [m.group(0) for m in LABEL.finditer(evidence)]
@@ -134,7 +155,7 @@ def provably_older(label, evidence):
     if not mine:
         return False
     return any((d := DATED.search(other)) and d.group(1) > mine.group(1)
-               for other in labels(evidence) if other != label)
+               for other in labels(evidence) if label_key(other) != label_key(label))
 
 
 def code_confirmed(a, b):
@@ -200,7 +221,7 @@ def route(a, b, code_flags, standing=None, replaced=None, evidence=""):
     same = key(a) == key(b)
     if not same:
         reasons.append("graders disagree")
-    sups = {norm(x.get("superseded_source")) for x in (a, b) if x.get("superseded_source")}
+    sups = {label_key(x.get("superseded_source")) for x in (a, b) if x.get("superseded_source")}
     if sups:
         if len(sups) > 1 or not all(x.get("superseded_source") for x in (a, b)):
             reasons.append("graders set aside different sources")
@@ -246,7 +267,7 @@ def main():
                         and (exp.get("entry") is None or ans.get("entry") == exp["entry"])
                         and set(exp.get("marks", [])) == set(ans.get("marks") or [])
                         and ("code_confirms" not in exp or as_bool(ans.get("code_confirms")) is exp["code_confirms"])
-                        and ("superseded_source" not in exp or norm(ans.get("superseded_source")) == norm(exp["superseded_source"]))
+                        and ("superseded_source" not in exp or label_key(ans.get("superseded_source")) == label_key(exp["superseded_source"]))
                         and not ans["_problems"])
                 line.append((name, good, ans.get("outcome"), ans.get("polarity")))
             decision, reasons = route(A[c["id"]], B[c["id"]], pr["code_flags"], evidence=pr["evidence"])
