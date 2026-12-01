@@ -272,6 +272,7 @@ Two graders read each row independently. Where available they are models from di
 
 - the visible evidence, with its source;
 - the risk's registered signal or signals, the shared lines and the boundary note (§3);
+- where Yuntona made the mapping, the primary signal of every other entry, so a grader can name the entry the evidence belongs to (*wrong risk entry*) from the text alone;
 - the grading question: **which outcome does this evidence reach for this risk's registered signal?**
 
 Each returns a fixed format: one outcome (a rung, *not covered (vendor states)*, *no evidence found*, Code A, Code B or *wrong risk entry*), its marks, its polarity, the sentence from the evidence that supports it, quoted word for word, and a one-line reason. Where the evidence includes code at a named release, each also answers whether that code shows the mechanism, and if so quotes the line that does. Code then checks that every quoted sentence and line is in the evidence. An answer in any other shape is treated as a disagreement.
@@ -305,7 +306,7 @@ The suite measures known failure modes. Unknown ones are caught two ways:
 
 ### The grading regime is part of the instrument
 
-The models, the exact grading instructions and the test suite together are the **grading regime**. Changing any of them is a change of measurement, not a tweak. Each regime carries a version, stamped on every row alongside the taxonomy and register versions (§9). Version 0.3 starts regime 3; regimes 1 and 2 were the human review questions of versions 0.1 and 0.2.
+The models, the exact grading instructions and the test suite together are the **grading regime**. Changing any of them is a change of measurement, not a tweak. Each regime carries a version, stamped on every row alongside the taxonomy and register versions (§9). Version 0.3 starts regime 3; regimes 1 and 2 were the human review questions of versions 0.1 and 0.2. Version 0.4 starts regime 5; regime 4 was a draft of it, recorded against test grading only.
 
 ### Grading-quality series
 

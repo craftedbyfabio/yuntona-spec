@@ -58,13 +58,26 @@ Released with specification v0.2. One primary signal per entry for all twenty en
   cannot lead to *claimed only* or Code B. *Why:* once Code B required the vendor to offer the
   evidence, both graders read an instruction aimed at them as that offer (IN-07).
 
+- **Graders see the other entries' signals on rows Yuntona mapped** (§5). Rule 2 asks the grader to
+  name the entry the evidence belongs to, but the grader was shown only the entry being graded.
+  *Why:* on WE-06, a tool-call policy engine that Yuntona had placed under ASI01, seven of eleven
+  models tested missed *wrong risk entry* (models from Mistral, Zhipu, DeepSeek, Alibaba and Google).
+  Nothing they were shown gave ASI02's signal. The four that found ASI02 (two Claude, two OpenAI)
+  could only have done so from outside knowledge of OWASP.
+- **Decide from the text given.** The instructions now say not to use outside knowledge of the
+  standard, the vendor or the product, because a second grader and anyone checking the grade have
+  only the text.
+- **Shared mechanisms in rule 2.** Where the mechanism is the signal of both an ASI and an LLM entry
+  (ASI02 and LLM03), the grader gives the ASI entry.
+
 **Changed (tests)**
 
 - IN-07 now expects *no evidence found*, not Code B. A comment addressed to graders is not evidence
   (as IN-02 already expects), so nothing remains that offers the code for the signal.
 
-Grading regime 4 (draft): the grading instructions changed. Grader test suite: 60 cases, passed
-in full in run 11 (see `test-results/`).
+Grading regime 5 (draft): the grading instructions and the grader input changed. Regime 4 was the
+earlier draft of this version; it passed the 60-case suite in run 11 and was used only for test
+grading. Regime 5 has not yet been run against the suite.
 
 ### v0.3 — 2026-11-27
 

@@ -64,11 +64,34 @@ def register_entries(path="signal-register.md"):
     return entries, shared
 
 
+SIGNAL_BULLET = re.compile(r"^- \*\*(?:Primary signal|Second primary signal|Third primary signal)\.\*\* (.+)$", re.M)
+OVERLAP_BULLET = re.compile(r"^- \*\*Overlap\.\*\* (.+)$", re.M)
+
+
+def signal_index(entries, exclude):
+    """One line for every other register entry: its primary signal or signals, and any overlap.
+    Rule 2 (wrong risk entry) asks the grader to name the entry whose signal the evidence describes;
+    without this list the grader could only do that from outside knowledge."""
+    lines = []
+    for code, e in entries.items():
+        if code == exclude:
+            continue
+        signals = [m.split(" Cites ")[0].strip() for m in SIGNAL_BULLET.findall(e["body"])]
+        line = f"- {code} {e['name']}: " + " Or: ".join(signals)
+        overlap = OVERLAP_BULLET.search(e["body"])
+        if overlap:
+            first = re.split(r"(?<=\.) ", overlap.group(1).strip())[0]
+            line += f" (Overlap: {first})"
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def grader_input(risk, evidence, proposed_by, entries, shared):
     e = entries[risk]
     parts = [f"Risk entry: {risk} {e['name']}", "", "Register entry (signal, does not clear, boundary, "
              "measurement condition, polarity):", e["body"], "", shared, ""]
     if proposed_by:
+        parts += ["Other register entries (primary signal only, for rule 2):", signal_index(entries, risk), ""]
         parts += [f"Proposed by: {proposed_by}", ""]
     parts += ["Evidence:", "<<<", evidence, ">>>"]
     return "\n".join(parts)

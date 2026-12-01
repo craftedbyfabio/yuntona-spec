@@ -91,4 +91,17 @@ assert P.check_answer(dl, EVD) == []
 assert P.check_answer(dict(dl, deployment_quote="on enterprise plans"), EVD) != []
 assert P.check_answer(dict(dl, outcome="claimed only"), EVD) != []
 
+# graders see the other entries' signals only on rows Yuntona mapped
+ENT, SH = P.register_entries()
+idx = P.signal_index(ENT, "ASI01:2026")
+assert "ASI01:2026" not in idx.split("\n")[0] and not any(l.startswith("- ASI01:2026") for l in idx.splitlines())
+assert len(idx.splitlines()) == len(ENT) - 1
+assert "ASI02:2026 Tool Misuse" in idx and "pre-execution policy enforcement point" in idx
+assert "Overlap" in idx and " Cites " not in idx
+asi06 = [l for l in idx.splitlines() if l.startswith("- ASI06:2026")][0]
+assert asi06.count(" Or: ") == 2
+with_pb = P.grader_input("ASI01:2026", "x", "a directory category", ENT, SH)
+without_pb = P.grader_input("ASI01:2026", "x", None, ENT, SH)
+assert "Other register entries" in with_pb and "Other register entries" not in without_pb
+
 print("all pipeline checks pass")
