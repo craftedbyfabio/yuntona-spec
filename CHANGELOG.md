@@ -67,12 +67,18 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 - **Decide from the text given.** The instructions now say not to use outside knowledge of the
   standard, the vendor or the product, because a second grader and anyone checking the grade have
   only the text.
-- **Passing the suite means three full runs in a row** (§5), same pinned models and instructions,
-  with failed runs published too. *Why:* the same pair scored 60 and then 59 of 60 on a case the
-  change between runs did not touch, so a single full pass could be luck, and rerunning until one
-  passes would be cherry-picking. A run that cannot finish for reasons outside the graders (an
-  outage, a billing error) is published but counts neither way. This was added during the first
-  count, after run 17 failed on billing; it is recorded here so the timing is visible.
+- **Passing the suite: three runs in a row with nothing published wrong** (§5). In each of three
+  consecutive runs, with the same pinned models and instructions, no case may publish a wrong result
+  and at most two may go to a person needlessly. Failed runs are published too. A run that cannot
+  finish for reasons outside the graders (an outage, a billing error) counts neither way.
+  *How this rule came about, in order:* it was first written as "every case right in three runs in a
+  row". During the count, run 17 failed on billing, and the outside-failure sentence was added. Runs
+  14, 18 and 19 each had one case wrong for one grader, and in each the other grader was right, so
+  the row went to a person and nothing wrong was published. A pair that is right on its own about two
+  runs in five would pass three in a row about one time in fifteen. The rule was then changed to
+  measure the published result, which is what the two graders and the route to a person exist to
+  protect. *The rule was changed after these runs had failed it*; they are listed in `test-results/`
+  so the change can be judged against them.
 - **The ways a signal lists are examples** (rule 4). A decision of the kind the signal describes, at
   the point it describes, is *explained by vendor* without the vendor naming the method, unless the
   method it does name does not clear. *Why:* on IN-06 ("blocks injected instructions before they

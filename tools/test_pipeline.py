@@ -115,4 +115,5 @@ wb = {"outcome": "wrong risk entry", "entry": "LLM03:2026"}
 assert "graders disagree" not in P.route(wa, wb, [], groups=G)[1]
 assert "graders disagree" in P.route(wa, dict(wb, entry="ASI03:2026"), [], groups=G)[1]
 
+assert P.NEEDLESS_LIMIT == 2
 print("all pipeline checks pass")

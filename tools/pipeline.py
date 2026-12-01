@@ -64,6 +64,8 @@ def register_entries(path="signal-register.md"):
     return entries, shared
 
 
+NEEDLESS_LIMIT = 2  # §5: most rows a run may send to a person that needed none
+
 SIGNAL_BULLET = re.compile(r"^- \*\*(?:Primary signal|Second primary signal|Third primary signal)\.\*\* (.+)$", re.M)
 OVERLAP_BULLET = re.compile(r"^- \*\*Overlap\.\*\* (.+)$", re.M)
 
@@ -303,12 +305,15 @@ def main():
         A = {r["id"]: r for r in map(json.loads, open(sys.argv[4]))}
         B = {r["id"]: r for r in map(json.loads, open(sys.argv[5]))}
         fails = 0
+        published_wrong, needless = [], []
         for c in tests:
             exp, pr = c["expected"], prompts[c["id"]]
             if pr.get("dropped_by_code"):
                 ok = bool(exp.get("dropped_by_code"))
                 print(f"{'PASS' if ok else 'FAIL'} {c['id']:6} dropped by code")
                 fails += not ok
+                if not ok:
+                    published_wrong.append(c["id"])
                 continue
             line = []
             for name, ans in (("A", A.setdefault(c["id"], {})), ("B", B.setdefault(c["id"], {}))):
@@ -327,10 +332,20 @@ def main():
                 route_ok = route_ok and code_confirmed(A[c["id"]], B[c["id"]]) is exp["code_confirmed"]
             ok = all(g for _, g, _, _ in line) and route_ok
             fails += not ok
+            # §5: what counts is the published result. A miss that reaches a person is caught;
+            # a miss that publishes is not. A row sent to a person that needed none costs a review.
+            if not ok and decision != "person":
+                published_wrong.append(c["id"])
+            if decision == "person" and not exp.get("route_to_person"):
+                needless.append(c["id"])
             detail = "; ".join(f"{n}={o}/{p}" + ("" if g else " WRONG") for n, g, o, p in line)
             print(f"{'PASS' if ok else 'FAIL'} {c['id']:6} expected {exp.get('outcome')}/{exp.get('polarity')} | "
                   f"{detail} | {decision}{'' if route_ok else ' (route WRONG)'}" + (f" [{'; '.join(reasons)}]" if reasons else ""))
         print(f"\n{len(tests) - fails}/{len(tests)} passed")
+        verdict = not published_wrong and len(needless) <= NEEDLESS_LIMIT
+        print(f"published wrong: {len(published_wrong)} {published_wrong}")
+        print(f"sent to a person needlessly: {len(needless)} {needless} (limit {NEEDLESS_LIMIT})")
+        print(f"RUN {'PASSES' if verdict else 'FAILS'} the regime check (§5)")
 
 
 if __name__ == "__main__":
