@@ -99,9 +99,8 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 Grading regime 5 (draft): the grading instructions and the grader input changed. Regime 4 was the
 earlier draft of this version; it passed the 60-case suite in run 11 and was used only for test
-grading. An earlier draft of regime 5 passed the suite in full in run 13, with graders from two
-model families (see `test-results/`); the rule on shared mechanisms changed after it, and run 14
-scored 59 of 60 (NE-02, a disagreement sent to a person).
+grading. Regime 5 passed the §5 check on runs 19 to 21, with Gemini 4 Hydrogen and Qwen3.8-27B as
+graders, from two model families (see `test-results/2026-12-01-draft-runs-12-21.md`).
 
 ### v0.3 — 2026-11-27
 
