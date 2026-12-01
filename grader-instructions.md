@@ -1,6 +1,6 @@
 ---
 title: Grading instructions
-grading-regime: "5 (draft)"
+grading-regime: "5"
 applies-to: Evidence-Graded Risk Mapping v0.4
 register: signal-register.md, version 3
 tests: grader-tests.yaml, suite 1

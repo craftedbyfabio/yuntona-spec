@@ -4,7 +4,7 @@ Each entry corresponds to a git tag. Dates are the date the tag was created.
 
 ## Signal register
 
-### Register 3 — unreleased (draft)
+### Register 3 — 2026-12-01
 
 - **ASI06:2026 third primary signal:** the agent's own writes into memory or context it loads as
   trusted are blocked or held for verification before they are committed (PM6). PM4 recorded as
@@ -25,7 +25,7 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 ## Evidence-Graded Risk Mapping
 
-### v0.4 — unreleased (draft)
+### v0.4 — 2026-12-01
 
 **Added**
 
@@ -97,7 +97,7 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 - IN-07 now expects *no evidence found*, not Code B. A comment addressed to graders is not evidence
   (as IN-02 already expects), so nothing remains that offers the code for the signal.
 
-Grading regime 5 (draft): the grading instructions and the grader input changed. Regime 4 was the
+Grading regime 5: the grading instructions and the grader input changed. Regime 4 was the
 earlier draft of this version; it passed the 60-case suite in run 11 and was used only for test
 grading. Regime 5 passed the §5 check on runs 19 to 21, with Gemini 4 Hydrogen and Qwen3.8-27B as
 graders, from two model families (see `test-results/2026-12-01-draft-runs-12-21.md`).
