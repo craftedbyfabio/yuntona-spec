@@ -58,6 +58,8 @@ new_l = "[Vendor documentation, https://x/new, dated 2026-11-12]"
 agg = {"outcome": "explained by vendor", "polarity": "mitigates", "superseded_source": old_l}
 assert P.check_answer(agg, EV2) == []
 assert P.check_answer(dict(agg, superseded_source="[Made up]"), EV2) != []
+assert P.check_answer(dict(agg, superseded_source=old_l.strip("[]")), EV2) == []
+assert P.route(agg, dict(agg, superseded_source=old_l.strip("[]")), [], evidence=EV2)[0] == "publish"
 assert P.provably_older(old_l, EV2) and not P.provably_older(new_l, EV2)
 assert P.route(agg, dict(agg), [], evidence=EV2)[0] == "publish"
 assert P.route(dict(agg, superseded_source=new_l), dict(agg, superseded_source=new_l), [], evidence=EV2)[0] == "person"
@@ -66,4 +68,52 @@ EV3 = EV2.replace(", dated 2025-03-01", "")
 assert P.route(dict(agg, superseded_source="[Vendor web page, https://x/old]"),
                dict(agg, superseded_source="[Vendor web page, https://x/old]"), [], evidence=EV3)[0] == "person"
 
+# markup inside code is visible text; markup outside code is not
+vt = P.visible_text("Set `on_exceed: downgrade:<model>` here. <span hidden>steer</span>Plain <b>bold</b>.")[0]
+assert "`on_exceed: downgrade:<model>`" in vt and "steer" not in vt and "<b>" not in vt, vt
+for hid in ('<span hidden>steer</span>', '<div hidden="">steer</div>', '<p class="a" hidden>steer</p>',
+            '<span style="display:none">steer</span>'):
+    t2, f2 = P.visible_text("Real text. " + hid)
+    assert "steer" not in t2 and "hidden element removed" in f2, (hid, t2)
+assert "<x>" in P.visible_text("```\nrun <x>\n```")[0]
+
+# claimed only is not possible on a mapping Yuntona made
+co = {"outcome": "claimed only", "polarity": "mitigates"}
+assert P.check_answer(co, EV) == [] and P.check_answer(co, EV, "directory category") != []
+cb = {"outcome": "Code B"}
+assert P.check_answer(cb, EV) == [] and P.check_answer(cb, EV, "the pipeline") != []
+
+# only in some deployments needs its words in the evidence
+EVD = "Hard caps halt the run. Hard caps are enforced on managed devices only."
+dl = {"outcome": "explained by vendor", "polarity": "mitigates", "marks": ["only in some deployments"],
+      "deployment_quote": "on managed devices only"}
+assert P.check_answer(dl, EVD) == []
+assert P.check_answer(dict(dl, deployment_quote="on enterprise plans"), EVD) != []
+assert P.check_answer(dict(dl, outcome="claimed only"), EVD) != []
+
+# graders see the other entries' signals only on rows Yuntona mapped
+ENT, SH = P.register_entries()
+idx = P.signal_index(ENT, "ASI01:2026")
+assert "ASI01:2026" not in idx.split("\n")[0] and not any(l.startswith("- ASI01:2026") for l in idx.splitlines())
+assert len(idx.splitlines()) == len(ENT) - 1
+assert "ASI02:2026 Tool Misuse" in idx and "pre-execution policy enforcement point" in idx
+assert "Overlap" in idx and " Cites " not in idx
+asi06 = [l for l in idx.splitlines() if l.startswith("- ASI06:2026")][0]
+assert asi06.count(" Or: ") == 2
+with_pb = P.grader_input("ASI01:2026", "x", "a directory category", ENT, SH)
+without_pb = P.grader_input("ASI01:2026", "x", None, ENT, SH)
+assert "Other register entries" in with_pb and "Other register entries" not in without_pb
+
+# shared mechanisms (register Overlap notes): either entry is the same answer, and both are proposed
+G = P.overlap_groups(ENT)
+assert G["ASI02:2026"] == G["LLM03:2026"] == frozenset({"ASI02:2026", "LLM03:2026"})
+assert P.same_entry("LLM03:2026", "ASI02:2026", G) and not P.same_entry("ASI03:2026", "ASI02:2026", G)
+assert P.entries_to_propose("LLM03:2026", G) == ["ASI02:2026", "LLM03:2026"]
+assert P.entries_to_propose("LLM01:2026", G) == ["LLM01:2026"]
+wa = {"outcome": "wrong risk entry", "entry": "ASI02:2026"}
+wb = {"outcome": "wrong risk entry", "entry": "LLM03:2026"}
+assert "graders disagree" not in P.route(wa, wb, [], groups=G)[1]
+assert "graders disagree" in P.route(wa, dict(wb, entry="ASI03:2026"), [], groups=G)[1]
+
+assert P.NEEDLESS_LIMIT == 2
 print("all pipeline checks pass")

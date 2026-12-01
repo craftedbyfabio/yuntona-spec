@@ -1,6 +1,6 @@
 ---
 title: Evidence-Graded Risk Mapping
-version: "0.3"
+version: "0.4"
 status: draft
 revised: 2026-11
 licence: CC-BY-SA-4.0
@@ -106,6 +106,18 @@ A mechanism that does nothing until the deployer sets it up is marked **off by d
 
 The mark is added only when the evidence states the default, in the vendor's text or in the cited code. Silence about the default is not a statement either way, so a row without the mark makes no claim that the mechanism is on out of the box. The mark applies only to rows that mitigate at explained by vendor or higher. A claimed-only row gains nothing to qualify.
 
+### The tool's default posture
+
+Some tools set one default for every mechanism, such as an observe mode that records findings and blocks nothing until the deployer switches enforcement on. The vendor usually states that default once, far from the page describing any one mechanism. Left to each row, a mechanism would be marked *off by default* only when its own quote happened to repeat it, and two rows about the same mechanism could disagree.
+
+So code records the tool's default posture once, as a dated quote from the vendor, and adds it to the evidence of every row that has evidence, labelled as the tool's default posture. The graders apply it to a mechanism only where it covers that mechanism. A tool whose vendor states no default posture gets none, and its rows are marked from their own quotes as before.
+
+### Only in some deployments is a mark, not a rung
+
+A mechanism that the vendor says works only in a named deployment or edition, and that some installs cannot have at all, is marked **only in some deployments**, with the vendor's words for where it works, such as "on managed devices" or "on Agent Substrate". The row keeps its rung: the mechanism exists and the vendor has explained it.
+
+The mark differs from *off by default*. A mechanism that is off by default can be switched on on any install. One limited to a deployment cannot be switched on outside it, so a reader on another install does not get it at all. The mark is added only when the evidence states the limit, and only to rows that mitigate at explained by vendor or higher.
+
 ### Where a quote lands
 
 | The quoted span… | Outcome |
@@ -123,7 +135,7 @@ The mark is added only when the evidence states the default, in the vendor's tex
 
 A vendor that files a mechanism under a risk has made a claim about that risk, even when the mechanism belongs to another entry. That claim is recorded as Claimed. The vendor's own sources include its documentation, website, repository and code, and a quote counts as filed under a risk when it sits beneath the vendor's own heading for that risk.
 
-When Yuntona made the mapping, the outcome changes. That covers a directory category, the pipeline matching a page to risks, or a third party placing the tool under the risk. A mechanism that belongs to another entry is then Yuntona's mapping mistake, recorded as *wrong risk entry* and moved. One that bears on no entry is Code A (§10). Either way, the vendor has claimed nothing about this risk.
+When Yuntona made the mapping, the outcome changes. That covers a directory category, the pipeline matching a page to risks, or a third party placing the tool under the risk. A mechanism that belongs to another entry is then Yuntona's mapping mistake, recorded as *wrong risk entry* and moved. One that bears on no entry is Code A (§10). Either way, the vendor has claimed nothing about this risk, so *claimed only* is not a possible outcome. Code sends an answer of claimed only on a mapping Yuntona made to a person, because it means either the grader or Yuntona's mapping is wrong.
 
 Every tool is checked against every risk entry, so the same quote is also graded under the entry its mechanism belongs to. A vendor that files its tool policy under goal hijack gets Claimed for goal hijack and is graded on tool misuse in the usual way.
 
@@ -171,7 +183,7 @@ OWASP's mitigation guidance repeats a handful of controls across nearly every en
 
 So each risk entry carries a **primary signal**: the one mechanism, chosen from that entry's own published guidance and cited to it by number, that a quote must describe to reach On-signal. The signals live in a separate, versioned file, the [signal register](signal-register.md). This section states the rules the register follows.
 
-1. **One primary signal per entry, cited.** A second can be added through the proposal path below. Each signal cites the numbered guideline(s) in the entry it comes from. A signal with no citation is not registered.
+1. **One primary signal per entry, cited.** More can be added through the proposal path below. Each signal cites the numbered guideline(s) in the entry it comes from. A signal with no citation is not registered.
 2. **A decision, not a record.** The signal is something that blocks, rejects, excludes, pauses or gates. Detection that only records or alerts does not qualify, because it does not mitigate on its own.
 3. **Closed against shared lines.** The register lists the shared lines. A quote that states only a shared line never reaches On-signal for any entry. Where a signal names a *specific form* of a shared line (sandboxed execution of agent-generated code for ASI05, enforced spending caps for LLM06), the quote must describe that specific form.
 4. **Boundaries in OWASP's words.** Each entry records where OWASP draws its edge against neighbouring entries, quoted, next to the signal. A mapping on the wrong side is re-proposed against the right entry, not rejected (§10).
@@ -185,9 +197,9 @@ Encryption, generic logging and least-privilege access (PM1) do not clear it. No
 
 The boundary matters most on one case, so it is written in. A chat turn that is later summarised into memory is ASI06, not prompt injection, because the harm is the later read. OWASP names this as an ASI06 example ("context-window manipulation": content injected "so that it is later summarized or persisted in memory"). ASI01 Agent Goal Hijack remains the entry for direct alteration of the agent's goals, including through pre-positioned documents.
 
-### Proposing a second primary signal
+### Proposing another primary signal
 
-One signal per entry deliberately shuts out other mechanisms, and without a way back in the register would be one reader's cut. So a second primary signal can be proposed:
+One signal per entry deliberately shuts out other mechanisms, and without a way back in the register would be one reader's cut. So another primary signal can be proposed:
 
 - by **public issue** on this repository, citing the numbered guideline in the same entry that it comes from;
 - decided in public, with the **reason for rejection** recorded on the issue if it is declined;
@@ -196,6 +208,8 @@ One signal per entry deliberately shuts out other mechanisms, and without a way 
 An open-ended "any reasonable control" clause is not offered. It would let the logging sentence back in.
 
 The register's first edition already has two entries with two primary signals. ASI06 accepts either a decision on the write or read (above) or quarantine, expiry or decay of unverified memory (PM7, PM8), for a tool that never scans the write but stops serving entries that have not been verified. LLM09 accepts either tenant scoping inside the index query (PM1) or per-embedding provenance that lets a compromised batch be invalidated (PM2). Both were added before any row was graded, so nothing had to be requeued. A later addition of the same kind would follow the path above.
+
+Register 3 added the first signal through this path: a third for ASI06, from PM6, for a tool that stops the agent writing its own output into context it loads as trusted ([issue #4](https://github.com/craftedbyfabio/yuntona-spec/issues/4)). Rows at Claimed and Code A for ASI06 are graded again.
 
 ### The same evidence can carry the opposite sign
 
@@ -258,6 +272,7 @@ Two graders read each row independently. Where available they are models from di
 
 - the visible evidence, with its source;
 - the risk's registered signal or signals, the shared lines and the boundary note (§3);
+- where Yuntona made the mapping, the primary signal of every other entry, so a grader can name the entry the evidence belongs to (*wrong risk entry*) from the text alone;
 - the grading question: **which outcome does this evidence reach for this risk's registered signal?**
 
 Each returns a fixed format: one outcome (a rung, *not covered (vendor states)*, *no evidence found*, Code A, Code B or *wrong risk entry*), its marks, its polarity, the sentence from the evidence that supports it, quoted word for word, and a one-line reason. Where the evidence includes code at a named release, each also answers whether that code shows the mechanism, and if so quotes the line that does. Code then checks that every quoted sentence and line is in the evidence. An answer in any other shape is treated as a disagreement.
@@ -270,7 +285,7 @@ Any confidence a grader emits stays in the pipeline and never appears on a row.
 | --- | --- |
 | agree on outcome, polarity and marks, and the supporting sentence checks out | Published, labelled *machine-graded* |
 | both answer that the cited code shows the mechanism, and both quoted lines check out | *Code-confirmed at version X* is added; otherwise it is left off, and the row is not sent to a person for that alone |
-| agree on *wrong risk entry* | Re-proposed against the entry they name, and graded again there |
+| agree on *wrong risk entry* | Re-proposed against the entry they name, and graded again there. Where the register marks that mechanism as shared with another entry (§3, Overlap), against both, and two graders naming either entry of the pair agree |
 | disagree on anything | Sent to a person |
 | either reaches *tested by vendor* or *tested independently* | Sent to a person, whether or not they agree |
 | either marks the polarity *aggravates* | Sent to a person |
@@ -282,7 +297,7 @@ A person's decision stands when the row is graded again. It is replaced only whe
 
 ### The graders are tested before they grade
 
-A published test suite ([`grader-tests.yaml`](grader-tests.yaml)) holds cases whose correct outcome is known, including attempts to manipulate the grader. A grading regime goes live only when both graders pass every case, and its pass record is published with it. The suite runs again whenever a model, the grading instructions or the signal register changes.
+A published test suite ([`grader-tests.yaml`](grader-tests.yaml)) holds cases whose correct outcome is known, including attempts to manipulate the grader. A grading regime goes live only after three runs of the whole suite in a row, with the same models pinned by name and the same instructions, in which **no case publishes a wrong result** and **no more than two cases go to a person that did not need one**. A case publishes a wrong result when the graders agree on a wrong answer, or code publishes a row that should have gone to a person. A grader that gets a case wrong while the other gets it right does not fail the run: the graders disagree, the row goes to a person, and the published result is still right. That is what two graders are for. The pass record, failed runs included, is published with the regime. One run is not enough, because the same model can answer the same case differently from one run to the next. A run that falls short starts the count again; a change of model, instructions or register starts a new regime. A run that cannot finish for reasons outside the graders, such as a provider outage or a billing error, is published but counts neither way, because it says nothing about how the graders grade. The suite runs again whenever a model, the grading instructions or the signal register changes.
 
 The suite measures known failure modes. Unknown ones are caught two ways:
 
@@ -291,7 +306,7 @@ The suite measures known failure modes. Unknown ones are caught two ways:
 
 ### The grading regime is part of the instrument
 
-The models, the exact grading instructions and the test suite together are the **grading regime**. Changing any of them is a change of measurement, not a tweak. Each regime carries a version, stamped on every row alongside the taxonomy and register versions (§9). Version 0.3 starts regime 3; regimes 1 and 2 were the human review questions of versions 0.1 and 0.2.
+The models, the exact grading instructions and the test suite together are the **grading regime**. Changing any of them is a change of measurement, not a tweak. Each regime carries a version, stamped on every row alongside the taxonomy and register versions (§9). Version 0.3 starts regime 3; regimes 1 and 2 were the human review questions of versions 0.1 and 0.2. Version 0.4 starts regime 5; regime 4 was a draft of it, recorded against test grading only.
 
 ### Grading-quality series
 
@@ -406,7 +421,7 @@ A register change follows the same logic:
 
 | Register change | Requeue |
 | --- | --- |
-| Second primary signal added | Rows at Claimed and Code A rejects for that entry (they may now be On-signal) |
+| Primary signal added | Rows at Claimed and Code A rejects for that entry (they may now be On-signal) |
 | Primary signal narrowed or withdrawn | Rows at On-signal and above for that entry |
 | Boundary note changed | Rows for that entry and the neighbour named in the note |
 
@@ -419,7 +434,7 @@ A free-text rejection reason cannot be counted. Rejection rates *per reason* are
 | Code | Bar failure | Meaning |
 | --- | --- | --- |
 | A | Category inferred | Something other than the source mapped the tool to the risk (a vendor's directory listing, a category, a pipeline proposal), but the source neither names the risk nor describes its registered signal. It mentions AI or LLMs, or describes only a shared line, with nothing to anchor to. |
-| B | Unsupported by source | The quote does not demonstrate what it is quoted for. |
+| B | Unsupported by source | The vendor offers the quote for what it is quoted for, and the quote does not demonstrate it. A mapping Yuntona made that does not hold up is Code A, not Code B. |
 
 **Code A is not the same as no evidence found.** Code A rejects a mapping that someone or something proposed without an anchor in the source. Where nothing proposed a mapping and the source is silent, the row is *no evidence found* (§2), which rejects nothing.
 
@@ -431,7 +446,7 @@ Some pairs fail for reasons that say nothing about the evidence. They are routed
 
 | Outcome | Meaning | What happens |
 | --- | --- | --- |
-| Wrong risk entry | Yuntona, not the vendor, put the evidence under this risk (§2), and the evidence demonstrates a different risk, often across a boundary recorded in the register | The pair is re-proposed against the correct entry |
+| Wrong risk entry | Yuntona, not the vendor, put the evidence under this risk (§2), and the evidence demonstrates a different risk, often across a boundary recorded in the register | The pair is re-proposed against the correct entry, and against every entry the register marks as sharing that mechanism |
 | Tool out of scope | The tool does not secure AI systems. A judgement about the tool, not this evidence | The tool goes back to triage, and every remaining pair for it is withdrawn |
 
 Counting either as a rejection makes the rejection rate unreadable as a pipeline-failure signal.

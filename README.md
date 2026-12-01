@@ -4,14 +4,14 @@ Open, versioned specifications for grading the evidence behind AI security claim
 
 | Specification | Version | Status |
 | --- | --- | --- |
-| [Evidence-Graded Risk Mapping](evidence-graded-risk-mapping.md) | 0.3 | Draft |
-| [Signal register](signal-register.md) | 2 | Draft |
-| [Grading instructions](grader-instructions.md) | Grading regime 3 | Draft |
+| [Evidence-Graded Risk Mapping](evidence-graded-risk-mapping.md) | 0.4 | Draft |
+| [Signal register](signal-register.md) | 3 | Draft |
+| [Grading instructions](grader-instructions.md) | Grading regime 5 | Draft |
 | [Grader test suite](grader-tests.yaml) | Suite 1 | Draft |
 
 **Evidence-Graded Risk Mapping** names what a tool's evidence shows against a named AI security
 risk. It grades claims on four rungs (Claimed, On-signal, Self-measured, Externally measured)
-against one registered mechanism per risk, for the OWASP Top 10 for LLM Applications 2026 and the
+against the mechanism or mechanisms registered for each risk, for the OWASP Top 10 for LLM Applications 2026 and the
 OWASP Top 10 for Agentic Applications 2026. It grades claims; it does not measure protection.
 
 The **signal register** names that mechanism for each of the twenty entries, cited to OWASP's own
@@ -26,15 +26,15 @@ is used. [`tools/`](tools) holds the deterministic part of the pipeline and its 
 
 ## Status
 
-Version 0.3 is a draft. One tool has been graded in testing; no grade has been published yet.
-Grading regime 3 has so far been tested with two graders from the same model family; the
-specification asks for different families where available, and the test results say which were
-used. Earlier versions remain available at their tags; [`CHANGELOG.md`](CHANGELOG.md) explains
+Version 0.4 is a draft. Two tools have been graded in testing; no grade has been published yet.
+Grading regime 5 passed its test suite (§5) with graders from two model families, Google Gemini 4
+Hydrogen and Alibaba Qwen3.8-27B (open weights); [`test-results/`](test-results) has every run,
+failed runs included. Earlier versions remain available at their tags; [`CHANGELOG.md`](CHANGELOG.md) explains
 what changed and why.
 
 ## Versions
 
-- Each release is a git tag (`v0.1`, `v0.2`, `v0.3`, …). A tagged version never changes after release.
+- Each release is a git tag (`v0.1`, `v0.2`, `v0.3`, `v0.4`, …). A tagged version never changes after release.
 - [`CHANGELOG.md`](CHANGELOG.md) records what changed between versions and why.
 - The rendered specification is published at [yuntona.ai](https://yuntona.ai). Every released
   version stays available at its own URL, so a citation to an older version keeps working.
@@ -42,7 +42,7 @@ what changed and why.
 
 ## Citing
 
-> Yuntona, *Evidence-Graded Risk Mapping*, version 0.3. https://yuntona.ai
+> Yuntona, *Evidence-Graded Risk Mapping*, version 0.4. https://yuntona.ai
 
 Always cite a version. The specification changes between versions, and a citation without one
 cannot be checked against the text it refers to. When citing a grade, cite the signal register
@@ -53,7 +53,7 @@ version and the grading regime too.
 Corrections are the fastest way to improve this specification. If something is wrong, open an
 issue and cite the text you are disputing. Pull requests are welcome too.
 
-To propose a second primary signal for a risk entry, open an issue citing the numbered OWASP
+To propose another primary signal for a risk entry, open an issue citing the numbered OWASP
 guideline in that entry that it comes from (specification §3). Declined proposals keep their
 reason on the issue.
 
