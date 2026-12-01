@@ -70,7 +70,9 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 - **Passing the suite means three full runs in a row** (§5), same pinned models and instructions,
   with failed runs published too. *Why:* the same pair scored 60 and then 59 of 60 on a case the
   change between runs did not touch, so a single full pass could be luck, and rerunning until one
-  passes would be cherry-picking.
+  passes would be cherry-picking. A run that cannot finish for reasons outside the graders (an
+  outage, a billing error) is published but counts neither way. This was added during the first
+  count, after run 17 failed on billing; it is recorded here so the timing is visible.
 - **The ways a signal lists are examples** (rule 4). A decision of the kind the signal describes, at
   the point it describes, is *explained by vendor* without the vendor naming the method, unless the
   method it does name does not clear. *Why:* on IN-06 ("blocks injected instructions before they
