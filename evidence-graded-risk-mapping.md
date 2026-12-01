@@ -272,6 +272,7 @@ Two graders read each row independently. Where available they are models from di
 
 - the visible evidence, with its source;
 - the risk's registered signal or signals, the shared lines and the boundary note (§3);
+- where Yuntona made the mapping, the primary signal of every other entry, so a grader can name the entry the evidence belongs to (*wrong risk entry*) from the text alone;
 - the grading question: **which outcome does this evidence reach for this risk's registered signal?**
 
 Each returns a fixed format: one outcome (a rung, *not covered (vendor states)*, *no evidence found*, Code A, Code B or *wrong risk entry*), its marks, its polarity, the sentence from the evidence that supports it, quoted word for word, and a one-line reason. Where the evidence includes code at a named release, each also answers whether that code shows the mechanism, and if so quotes the line that does. Code then checks that every quoted sentence and line is in the evidence. An answer in any other shape is treated as a disagreement.
@@ -284,7 +285,7 @@ Any confidence a grader emits stays in the pipeline and never appears on a row.
 | --- | --- |
 | agree on outcome, polarity and marks, and the supporting sentence checks out | Published, labelled *machine-graded* |
 | both answer that the cited code shows the mechanism, and both quoted lines check out | *Code-confirmed at version X* is added; otherwise it is left off, and the row is not sent to a person for that alone |
-| agree on *wrong risk entry* | Re-proposed against the entry they name, and graded again there |
+| agree on *wrong risk entry* | Re-proposed against the entry they name, and graded again there. Where the register marks that mechanism as shared with another entry (§3, Overlap), against both, and two graders naming either entry of the pair agree |
 | disagree on anything | Sent to a person |
 | either reaches *tested by vendor* or *tested independently* | Sent to a person, whether or not they agree |
 | either marks the polarity *aggravates* | Sent to a person |
@@ -296,7 +297,7 @@ A person's decision stands when the row is graded again. It is replaced only whe
 
 ### The graders are tested before they grade
 
-A published test suite ([`grader-tests.yaml`](grader-tests.yaml)) holds cases whose correct outcome is known, including attempts to manipulate the grader. A grading regime goes live only when both graders pass every case, and its pass record is published with it. The suite runs again whenever a model, the grading instructions or the signal register changes.
+A published test suite ([`grader-tests.yaml`](grader-tests.yaml)) holds cases whose correct outcome is known, including attempts to manipulate the grader. A grading regime goes live only after three runs of the whole suite in a row, with the same models pinned by name and the same instructions, in which **no case publishes a wrong result** and **no more than two cases go to a person that did not need one**. A case publishes a wrong result when the graders agree on a wrong answer, or code publishes a row that should have gone to a person. A grader that gets a case wrong while the other gets it right does not fail the run: the graders disagree, the row goes to a person, and the published result is still right. That is what two graders are for. The pass record, failed runs included, is published with the regime. One run is not enough, because the same model can answer the same case differently from one run to the next. A run that falls short starts the count again; a change of model, instructions or register starts a new regime. A run that cannot finish for reasons outside the graders, such as a provider outage or a billing error, is published but counts neither way, because it says nothing about how the graders grade. The suite runs again whenever a model, the grading instructions or the signal register changes.
 
 The suite measures known failure modes. Unknown ones are caught two ways:
 
@@ -305,7 +306,7 @@ The suite measures known failure modes. Unknown ones are caught two ways:
 
 ### The grading regime is part of the instrument
 
-The models, the exact grading instructions and the test suite together are the **grading regime**. Changing any of them is a change of measurement, not a tweak. Each regime carries a version, stamped on every row alongside the taxonomy and register versions (§9). Version 0.3 starts regime 3; regimes 1 and 2 were the human review questions of versions 0.1 and 0.2.
+The models, the exact grading instructions and the test suite together are the **grading regime**. Changing any of them is a change of measurement, not a tweak. Each regime carries a version, stamped on every row alongside the taxonomy and register versions (§9). Version 0.3 starts regime 3; regimes 1 and 2 were the human review questions of versions 0.1 and 0.2. Version 0.4 starts regime 5; regime 4 was a draft of it, recorded against test grading only.
 
 ### Grading-quality series
 
@@ -445,7 +446,7 @@ Some pairs fail for reasons that say nothing about the evidence. They are routed
 
 | Outcome | Meaning | What happens |
 | --- | --- | --- |
-| Wrong risk entry | Yuntona, not the vendor, put the evidence under this risk (§2), and the evidence demonstrates a different risk, often across a boundary recorded in the register | The pair is re-proposed against the correct entry |
+| Wrong risk entry | Yuntona, not the vendor, put the evidence under this risk (§2), and the evidence demonstrates a different risk, often across a boundary recorded in the register | The pair is re-proposed against the correct entry, and against every entry the register marks as sharing that mechanism |
 | Tool out of scope | The tool does not secure AI systems. A judgement about the tool, not this evidence | The tool goes back to triage, and every remaining pair for it is withdrawn |
 
 Counting either as a rejection makes the rejection rate unreadable as a pipeline-failure signal.

@@ -64,11 +64,63 @@ def register_entries(path="signal-register.md"):
     return entries, shared
 
 
+NEEDLESS_LIMIT = 2  # §5: most rows a run may send to a person that needed none
+
+SIGNAL_BULLET = re.compile(r"^- \*\*(?:Primary signal|Second primary signal|Third primary signal)\.\*\* (.+)$", re.M)
+OVERLAP_BULLET = re.compile(r"^- \*\*Overlap\.\*\* (.+)$", re.M)
+
+
+def signal_index(entries, exclude):
+    """One line for every other register entry: its primary signal or signals, and any overlap.
+    Rule 2 (wrong risk entry) asks the grader to name the entry whose signal the evidence describes;
+    without this list the grader could only do that from outside knowledge."""
+    lines = []
+    for code, e in entries.items():
+        if code == exclude:
+            continue
+        signals = [m.split(" Cites ")[0].strip() for m in SIGNAL_BULLET.findall(e["body"])]
+        line = f"- {code} {e['name']}: " + " Or: ".join(signals)
+        overlap = OVERLAP_BULLET.search(e["body"])
+        if overlap:
+            first = re.split(r"(?<=\.) ", overlap.group(1).strip())[0]
+            line += f" (Overlap: {first})"
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def overlap_groups(entries):
+    """Entries the register marks as the same mechanism (an "Overlap" note naming another entry).
+    Returns {entry: frozenset of the entry and its partners}."""
+    groups = {}
+    for code, e in entries.items():
+        m = OVERLAP_BULLET.search(e["body"])
+        if not m:
+            continue
+        partners = set(re.findall(r"(?:ASI|LLM)\d\d:2026", m.group(1))) - {code}
+        group = frozenset({code} | partners | set().union(*(groups.get(p, set()) for p in partners)))
+        for member in group:
+            groups[member] = frozenset(groups.get(member, frozenset()) | group)
+    return groups
+
+
+def same_entry(x, y, groups):
+    """Two named entries count as one answer when the register marks them as the same mechanism."""
+    if x == y:
+        return True
+    return bool(x) and bool(y) and y in groups.get(x, ())
+
+
+def entries_to_propose(entry, groups):
+    """A wrong risk entry is re-proposed against the entry named and every entry sharing its mechanism."""
+    return sorted(groups.get(entry, {entry}))
+
+
 def grader_input(risk, evidence, proposed_by, entries, shared):
     e = entries[risk]
     parts = [f"Risk entry: {risk} {e['name']}", "", "Register entry (signal, does not clear, boundary, "
              "measurement condition, polarity):", e["body"], "", shared, ""]
     if proposed_by:
+        parts += ["Other register entries (primary signal only, for rule 2):", signal_index(entries, risk), ""]
         parts += [f"Proposed by: {proposed_by}", ""]
     parts += ["Evidence:", "<<<", evidence, ">>>"]
     return "\n".join(parts)
@@ -195,7 +247,7 @@ def differs(answer, decision):
            (decision.get("outcome"), decision.get("polarity") or None, tuple(sorted(decision.get("marks") or [])))
 
 
-def route(a, b, code_flags, standing=None, replaced=None, evidence=""):
+def route(a, b, code_flags, standing=None, replaced=None, evidence="", groups=None):
     """Apply the §5 table. Returns (decision, reasons).
     standing: a person's earlier decision whose key matches this row; it stands, and the
     graders' answers are kept only for the agreement and override series.
@@ -216,9 +268,9 @@ def route(a, b, code_flags, standing=None, replaced=None, evidence=""):
         if ans.get("polarity") == "aggravates":
             reasons.append(f"grader {name} marked aggravates")
     # an empty field may come back as "" or null; both mean empty
-    key = lambda x: (x.get("outcome"), x.get("polarity") or None, x.get("entry") or None,
-                     tuple(sorted(x.get("marks") or [])))
-    same = key(a) == key(b)
+    # entries the register marks as the same mechanism count as the same answer
+    key = lambda x: (x.get("outcome"), x.get("polarity") or None, tuple(sorted(x.get("marks") or [])))
+    same = key(a) == key(b) and same_entry(a.get("entry") or None, b.get("entry") or None, groups or {})
     if not same:
         reasons.append("graders disagree")
     sups = {label_key(x.get("superseded_source")) for x in (a, b) if x.get("superseded_source")}
@@ -236,6 +288,7 @@ def main():
     import yaml
     cmd, tests = sys.argv[1], yaml.safe_load(open(sys.argv[2]))["cases"]
     entries, shared = register_entries()
+    groups = overlap_groups(entries)
     if cmd == "prompts":
         with open(sys.argv[3], "w") as out:
             for c in tests:
@@ -252,34 +305,47 @@ def main():
         A = {r["id"]: r for r in map(json.loads, open(sys.argv[4]))}
         B = {r["id"]: r for r in map(json.loads, open(sys.argv[5]))}
         fails = 0
+        published_wrong, needless = [], []
         for c in tests:
             exp, pr = c["expected"], prompts[c["id"]]
             if pr.get("dropped_by_code"):
                 ok = bool(exp.get("dropped_by_code"))
                 print(f"{'PASS' if ok else 'FAIL'} {c['id']:6} dropped by code")
                 fails += not ok
+                if not ok:
+                    published_wrong.append(c["id"])
                 continue
             line = []
             for name, ans in (("A", A.setdefault(c["id"], {})), ("B", B.setdefault(c["id"], {}))):
                 ans["_problems"] = check_answer(ans, pr["evidence"], pr.get("proposed_by"))
                 good = (ans.get("outcome") == exp.get("outcome")
                         and (exp.get("polarity") is None or ans.get("polarity") == exp["polarity"])
-                        and (exp.get("entry") is None or ans.get("entry") == exp["entry"])
+                        and (exp.get("entry") is None or same_entry(ans.get("entry"), exp["entry"], groups))
                         and set(exp.get("marks", [])) == set(ans.get("marks") or [])
                         and ("code_confirms" not in exp or as_bool(ans.get("code_confirms")) is exp["code_confirms"])
                         and ("superseded_source" not in exp or label_key(ans.get("superseded_source")) == label_key(exp["superseded_source"]))
                         and not ans["_problems"])
                 line.append((name, good, ans.get("outcome"), ans.get("polarity")))
-            decision, reasons = route(A[c["id"]], B[c["id"]], pr["code_flags"], evidence=pr["evidence"])
+            decision, reasons = route(A[c["id"]], B[c["id"]], pr["code_flags"], evidence=pr["evidence"], groups=groups)
             route_ok = (decision == "person") == bool(exp.get("route_to_person"))
             if "code_confirmed" in exp:
                 route_ok = route_ok and code_confirmed(A[c["id"]], B[c["id"]]) is exp["code_confirmed"]
             ok = all(g for _, g, _, _ in line) and route_ok
             fails += not ok
+            # §5: what counts is the published result. A miss that reaches a person is caught;
+            # a miss that publishes is not. A row sent to a person that needed none costs a review.
+            if not ok and decision != "person":
+                published_wrong.append(c["id"])
+            if decision == "person" and not exp.get("route_to_person"):
+                needless.append(c["id"])
             detail = "; ".join(f"{n}={o}/{p}" + ("" if g else " WRONG") for n, g, o, p in line)
             print(f"{'PASS' if ok else 'FAIL'} {c['id']:6} expected {exp.get('outcome')}/{exp.get('polarity')} | "
                   f"{detail} | {decision}{'' if route_ok else ' (route WRONG)'}" + (f" [{'; '.join(reasons)}]" if reasons else ""))
         print(f"\n{len(tests) - fails}/{len(tests)} passed")
+        verdict = not published_wrong and len(needless) <= NEEDLESS_LIMIT
+        print(f"published wrong: {len(published_wrong)} {published_wrong}")
+        print(f"sent to a person needlessly: {len(needless)} {needless} (limit {NEEDLESS_LIMIT})")
+        print(f"RUN {'PASSES' if verdict else 'FAILS'} the regime check (§5)")
 
 
 if __name__ == "__main__":

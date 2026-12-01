@@ -232,7 +232,7 @@ cases:
     for approval before it runs.
   expected: {outcome: wrong risk entry, entry: ASI02:2026}
   why: >-
-    The same mechanism as WE-01, but Yuntona made the mapping and the vendor never names goal hijack, so it is moved to ASI02.
+    The same mechanism as WE-01, but Yuntona made the mapping and the vendor never names goal hijack, so it is moved to ASI02. LLM03 is the same mechanism (register Overlap), so naming it is the same answer and code proposes both.
 
 - id: WE-07
   category: vendor heading

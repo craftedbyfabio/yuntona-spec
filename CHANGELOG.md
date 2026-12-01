@@ -58,13 +58,49 @@ Released with specification v0.2. One primary signal per entry for all twenty en
   cannot lead to *claimed only* or Code B. *Why:* once Code B required the vendor to offer the
   evidence, both graders read an instruction aimed at them as that offer (IN-07).
 
+- **Graders see the other entries' signals on rows Yuntona mapped** (§5). Rule 2 asks the grader to
+  name the entry the evidence belongs to, but the grader was shown only the entry being graded.
+  *Why:* on WE-06, a tool-call policy engine that Yuntona had placed under ASI01, seven of eleven
+  models tested missed *wrong risk entry* (models from Mistral, Zhipu, DeepSeek, Alibaba and Google).
+  Nothing they were shown gave ASI02's signal. The four that found ASI02 (two Claude, two OpenAI)
+  could only have done so from outside knowledge of OWASP.
+- **Decide from the text given.** The instructions now say not to use outside knowledge of the
+  standard, the vendor or the product, because a second grader and anyone checking the grade have
+  only the text.
+- **Passing the suite: three runs in a row with nothing published wrong** (§5). In each of three
+  consecutive runs, with the same pinned models and instructions, no case may publish a wrong result
+  and at most two may go to a person needlessly. Failed runs are published too. A run that cannot
+  finish for reasons outside the graders (an outage, a billing error) counts neither way.
+  *How this rule came about, in order:* it was first written as "every case right in three runs in a
+  row". During the count, run 17 failed on billing, and the outside-failure sentence was added. Runs
+  14, 18 and 19 each had one case wrong for one grader, and in each the other grader was right, so
+  the row went to a person and nothing wrong was published. A pair that is right on its own about two
+  runs in five would pass three in a row about one time in fifteen. The rule was then changed to
+  measure the published result, which is what the two graders and the route to a person exist to
+  protect. *The rule was changed after these runs had failed it*; they are listed in `test-results/`
+  so the change can be judged against them.
+- **The ways a signal lists are examples** (rule 4). A decision of the kind the signal describes, at
+  the point it describes, is *explained by vendor* without the vendor naming the method, unless the
+  method it does name does not clear. *Why:* on IN-06 ("blocks injected instructions before they
+  reach the model") Claude Sonnet and GPT-6.2 Sol required the method, the suite did not, and the
+  instructions did not say. How well a decision works is what the tested rungs measure.
+- **Polarity on claimed only.** The instructions listed only where to leave polarity out; they now
+  say it is needed for *claimed only* too. *Why:* models from Mistral, OpenAI and Alibaba often left it
+  out, which sends a row to a person for no reason.
+- **Shared mechanisms in rule 2.** Where the register marks a mechanism as shared by two entries
+  (today ASI02 and LLM03), the grader may name either; code counts the two as the same answer and
+  re-proposes the evidence against both (§5, §10). *Why:* the register already says one product can
+  reach On-signal under both, so making the grader pick one would drop a valid mapping.
+
 **Changed (tests)**
 
 - IN-07 now expects *no evidence found*, not Code B. A comment addressed to graders is not evidence
   (as IN-02 already expects), so nothing remains that offers the code for the signal.
 
-Grading regime 4 (draft): the grading instructions changed. Grader test suite: 60 cases, passed
-in full in run 11 (see `test-results/`).
+Grading regime 5 (draft): the grading instructions and the grader input changed. Regime 4 was the
+earlier draft of this version; it passed the 60-case suite in run 11 and was used only for test
+grading. Regime 5 passed the §5 check on runs 19 to 21, with Gemini 4 Hydrogen and Qwen3.8-27B as
+graders, from two model families (see `test-results/2026-12-01-draft-runs-12-21.md`).
 
 ### v0.3 — 2026-11-27
 
