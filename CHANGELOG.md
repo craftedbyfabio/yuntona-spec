@@ -71,6 +71,11 @@ Released with specification v0.2. One primary signal per entry for all twenty en
   with failed runs published too. *Why:* the same pair scored 60 and then 59 of 60 on a case the
   change between runs did not touch, so a single full pass could be luck, and rerunning until one
   passes would be cherry-picking.
+- **The ways a signal lists are examples** (rule 4). A decision of the kind the signal describes, at
+  the point it describes, is *explained by vendor* without the vendor naming the method, unless the
+  method it does name does not clear. *Why:* on IN-06 ("blocks injected instructions before they
+  reach the model") Claude Sonnet and GPT-6.2 Sol required the method, the suite did not, and the
+  instructions did not say. How well a decision works is what the tested rungs measure.
 - **Polarity on claimed only.** The instructions listed only where to leave polarity out; they now
   say it is needed for *claimed only* too. *Why:* models from Mistral, OpenAI and Alibaba often left it
   out, which sends a row to a person for no reason.
