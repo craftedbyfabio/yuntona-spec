@@ -297,7 +297,7 @@ A person's decision stands when the row is graded again. It is replaced only whe
 
 ### The graders are tested before they grade
 
-A published test suite ([`grader-tests.yaml`](grader-tests.yaml)) holds cases whose correct outcome is known, including attempts to manipulate the grader. A grading regime goes live only when both graders pass every case, and its pass record is published with it. The suite runs again whenever a model, the grading instructions or the signal register changes.
+A published test suite ([`grader-tests.yaml`](grader-tests.yaml)) holds cases whose correct outcome is known, including attempts to manipulate the grader. A grading regime goes live only when both graders pass every case in three runs in a row, with the same models pinned by name and the same instructions, and its pass record, failed runs included, is published with it. One run is not enough, because the same model can answer the same case differently from one run to the next. A run that falls short starts the count again; a change of model, instructions or register starts a new regime. The suite runs again whenever a model, the grading instructions or the signal register changes.
 
 The suite measures known failure modes. Unknown ones are caught two ways:
 

@@ -67,6 +67,10 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 - **Decide from the text given.** The instructions now say not to use outside knowledge of the
   standard, the vendor or the product, because a second grader and anyone checking the grade have
   only the text.
+- **Passing the suite means three full runs in a row** (§5), same pinned models and instructions,
+  with failed runs published too. *Why:* the same pair scored 60 and then 59 of 60 on a case the
+  change between runs did not touch, so a single full pass could be luck, and rerunning until one
+  passes would be cherry-picking.
 - **Polarity on claimed only.** The instructions listed only where to leave polarity out; they now
   say it is needed for *claimed only* too. *Why:* models from Mistral, OpenAI and Alibaba often left it
   out, which sends a row to a person for no reason.
