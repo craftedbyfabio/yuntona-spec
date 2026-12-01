@@ -80,7 +80,8 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 Grading regime 5 (draft): the grading instructions and the grader input changed. Regime 4 was the
 earlier draft of this version; it passed the 60-case suite in run 11 and was used only for test
-grading. Regime 5 has not yet been run against the suite.
+grading. Regime 5 passed the suite in full in run 13, with graders from two model families (see
+`test-results/`).
 
 ### v0.3 — 2026-11-27
 
