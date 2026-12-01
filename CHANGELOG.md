@@ -67,6 +67,9 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 - **Decide from the text given.** The instructions now say not to use outside knowledge of the
   standard, the vendor or the product, because a second grader and anyone checking the grade have
   only the text.
+- **Polarity on claimed only.** The instructions listed only where to leave polarity out; they now
+  say it is needed for *claimed only* too. *Why:* models from Mistral, OpenAI and Alibaba often left it
+  out, which sends a row to a person for no reason.
 - **Shared mechanisms in rule 2.** Where the mechanism is the signal of both an ASI and an LLM entry
   (ASI02 and LLM03), the grader gives the ASI entry.
 

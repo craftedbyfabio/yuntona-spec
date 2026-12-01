@@ -66,7 +66,7 @@ If two of the vendor's sources say opposite things about the same behaviour, gra
   - `fixed attacks only`: the risk has that measurement condition and the measurement used a fixed, published attack set.
   - `off by default`: the outcome is explained by vendor or higher with polarity `mitigates`, and the evidence states that the mechanism does nothing until the deployer sets it up. For example: no rules means allow, no budget until one is configured, or a protection that ships switched off. Do not add it when the evidence says nothing about the default, or says the mechanism is on by default.
   - `only in some deployments`: the outcome is explained by vendor or higher with polarity `mitigates`, and the evidence states that the mechanism works only in a named deployment or edition that some installs cannot have, such as "managed devices only". Copy the words that name where it works into `deployment_quote`. Do not add it for a mechanism that any install can switch on: that is `off by default`.
-- **Polarity:** `mitigates` when the evidence describes something that reduces the risk; `aggravates` when the product's own behaviour, as described, is the exposure the risk describes. Leave it out for not covered, no evidence found, Code A, Code B and wrong risk entry.
+- **Polarity:** `mitigates` when the evidence describes something that reduces the risk; `aggravates` when the product's own behaviour, as described, is the exposure the risk describes. Leave it out for not covered, no evidence found, Code A, Code B and wrong risk entry. Give it for every other outcome, including *claimed only*: a vendor saying the product addresses the risk is `mitigates`.
 
 ## Code
 
