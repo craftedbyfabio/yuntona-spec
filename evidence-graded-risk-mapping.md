@@ -285,7 +285,7 @@ Any confidence a grader emits stays in the pipeline and never appears on a row.
 | --- | --- |
 | agree on outcome, polarity and marks, and the supporting sentence checks out | Published, labelled *machine-graded* |
 | both answer that the cited code shows the mechanism, and both quoted lines check out | *Code-confirmed at version X* is added; otherwise it is left off, and the row is not sent to a person for that alone |
-| agree on *wrong risk entry* | Re-proposed against the entry they name, and graded again there |
+| agree on *wrong risk entry* | Re-proposed against the entry they name, and graded again there. Where the register marks that mechanism as shared with another entry (§3, Overlap), against both, and two graders naming either entry of the pair agree |
 | disagree on anything | Sent to a person |
 | either reaches *tested by vendor* or *tested independently* | Sent to a person, whether or not they agree |
 | either marks the polarity *aggravates* | Sent to a person |
@@ -446,7 +446,7 @@ Some pairs fail for reasons that say nothing about the evidence. They are routed
 
 | Outcome | Meaning | What happens |
 | --- | --- | --- |
-| Wrong risk entry | Yuntona, not the vendor, put the evidence under this risk (§2), and the evidence demonstrates a different risk, often across a boundary recorded in the register | The pair is re-proposed against the correct entry |
+| Wrong risk entry | Yuntona, not the vendor, put the evidence under this risk (§2), and the evidence demonstrates a different risk, often across a boundary recorded in the register | The pair is re-proposed against the correct entry, and against every entry the register marks as sharing that mechanism |
 | Tool out of scope | The tool does not secure AI systems. A judgement about the tool, not this evidence | The tool goes back to triage, and every remaining pair for it is withdrawn |
 
 Counting either as a rejection makes the rejection rate unreadable as a pipeline-failure signal.

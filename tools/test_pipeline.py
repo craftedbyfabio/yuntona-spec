@@ -104,4 +104,15 @@ with_pb = P.grader_input("ASI01:2026", "x", "a directory category", ENT, SH)
 without_pb = P.grader_input("ASI01:2026", "x", None, ENT, SH)
 assert "Other register entries" in with_pb and "Other register entries" not in without_pb
 
+# shared mechanisms (register Overlap notes): either entry is the same answer, and both are proposed
+G = P.overlap_groups(ENT)
+assert G["ASI02:2026"] == G["LLM03:2026"] == frozenset({"ASI02:2026", "LLM03:2026"})
+assert P.same_entry("LLM03:2026", "ASI02:2026", G) and not P.same_entry("ASI03:2026", "ASI02:2026", G)
+assert P.entries_to_propose("LLM03:2026", G) == ["ASI02:2026", "LLM03:2026"]
+assert P.entries_to_propose("LLM01:2026", G) == ["LLM01:2026"]
+wa = {"outcome": "wrong risk entry", "entry": "ASI02:2026"}
+wb = {"outcome": "wrong risk entry", "entry": "LLM03:2026"}
+assert "graders disagree" not in P.route(wa, wb, [], groups=G)[1]
+assert "graders disagree" in P.route(wa, dict(wb, entry="ASI03:2026"), [], groups=G)[1]
+
 print("all pipeline checks pass")

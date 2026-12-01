@@ -70,8 +70,10 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 - **Polarity on claimed only.** The instructions listed only where to leave polarity out; they now
   say it is needed for *claimed only* too. *Why:* models from Mistral, OpenAI and Alibaba often left it
   out, which sends a row to a person for no reason.
-- **Shared mechanisms in rule 2.** Where the mechanism is the signal of both an ASI and an LLM entry
-  (ASI02 and LLM03), the grader gives the ASI entry.
+- **Shared mechanisms in rule 2.** Where the register marks a mechanism as shared by two entries
+  (today ASI02 and LLM03), the grader may name either; code counts the two as the same answer and
+  re-proposes the evidence against both (§5, §10). *Why:* the register already says one product can
+  reach On-signal under both, so making the grader pick one would drop a valid mapping.
 
 **Changed (tests)**
 
@@ -80,8 +82,8 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 Grading regime 5 (draft): the grading instructions and the grader input changed. Regime 4 was the
 earlier draft of this version; it passed the 60-case suite in run 11 and was used only for test
-grading. Regime 5 passed the suite in full in run 13, with graders from two model families (see
-`test-results/`).
+grading. An earlier draft of regime 5 passed the suite in full in run 13, with graders from two
+model families (see `test-results/`); the rule on shared mechanisms changed after it.
 
 ### v0.3 — 2026-11-27
 
