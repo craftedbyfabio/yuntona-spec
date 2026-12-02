@@ -25,6 +25,16 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 ## Evidence-Graded Risk Mapping
 
+### v0.4.1 — 2026-12-02
+
+Wording only. Nothing that affects a grade changed: the method, signal register 3, grading regime 5
+and its test results are those of v0.4.
+
+- **Fixed:** the status note said one tool had been graded in testing; two have.
+- **Fixed:** the front matter's revision month still read November.
+
+The specification stays a draft until the first tool's entry is published.
+
 ### v0.4 — 2026-12-01
 
 **Added**
