@@ -1,8 +1,8 @@
 ---
 title: Evidence-Graded Risk Mapping
-version: "0.4"
+version: "0.4.1"
 status: draft
-revised: 2026-11
+revised: 2026-12
 licence: CC-BY-SA-4.0
 taxonomies:
   - "OWASP Top 10 for LLM Applications 2026 (Version 2026, published 4 August 2026)"
@@ -19,7 +19,7 @@ It grades claims. It does not measure protection. Whether a tool actually stops 
 
 > [!IMPORTANT]
 > **Status: draft, published before results, deliberately.**
-> One tool has been graded in testing; no grade has been published yet. Publishing the method first means any later grade can be checked against a standard that was fixed before the grades were known, and argued with on the method, not just on the conclusion.
+> Two tools have been graded in testing; no grade has been published yet. Publishing the method first means any later grade can be checked against a standard that was fixed before the grades were known, and argued with on the method, not just on the conclusion.
 
 ## Contents
 

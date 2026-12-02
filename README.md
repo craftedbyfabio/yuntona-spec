@@ -4,7 +4,7 @@ Open, versioned specifications for grading the evidence behind AI security claim
 
 | Specification | Version | Status |
 | --- | --- | --- |
-| [Evidence-Graded Risk Mapping](evidence-graded-risk-mapping.md) | 0.4 | Draft |
+| [Evidence-Graded Risk Mapping](evidence-graded-risk-mapping.md) | 0.4.1 | Draft |
 | [Signal register](signal-register.md) | 3 | Draft |
 | [Grading instructions](grader-instructions.md) | Grading regime 5 | Draft |
 | [Grader test suite](grader-tests.yaml) | Suite 1 | Draft |
@@ -26,7 +26,7 @@ is used. [`tools/`](tools) holds the deterministic part of the pipeline and its 
 
 ## Status
 
-Version 0.4 is a draft. Two tools have been graded in testing; no grade has been published yet.
+Version 0.4.1 is a draft. Two tools have been graded in testing; no grade has been published yet.
 Grading regime 5 passed its test suite (§5) with graders from two model families, Google Gemini 4
 Hydrogen and Alibaba Qwen3.8-27B (open weights); [`test-results/`](test-results) has every run,
 failed runs included. Earlier versions remain available at their tags; [`CHANGELOG.md`](CHANGELOG.md) explains
@@ -34,7 +34,7 @@ what changed and why.
 
 ## Versions
 
-- Each release is a git tag (`v0.1`, `v0.2`, `v0.3`, `v0.4`, …). A tagged version never changes after release.
+- Each release is a git tag (`v0.1`, `v0.2`, `v0.3`, `v0.4`, `v0.4.1`, …). A tagged version never changes after release.
 - [`CHANGELOG.md`](CHANGELOG.md) records what changed between versions and why.
 - The rendered specification is published at [yuntona.ai](https://yuntona.ai). Every released
   version stays available at its own URL, so a citation to an older version keeps working.
@@ -42,7 +42,7 @@ what changed and why.
 
 ## Citing
 
-> Yuntona, *Evidence-Graded Risk Mapping*, version 0.4. https://yuntona.ai
+> Yuntona, *Evidence-Graded Risk Mapping*, version 0.4.1. https://yuntona.ai
 
 Always cite a version. The specification changes between versions, and a citation without one
 cannot be checked against the text it refers to. When citing a grade, cite the signal register
