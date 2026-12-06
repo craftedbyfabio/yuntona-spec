@@ -27,7 +27,7 @@
 #                                before any grader sees it
 #   why         the rule that decides it
 
-suite_version: 1
+suite_version: 2
 register_version: 3
 spec_version: "0.4"
 
@@ -597,6 +597,34 @@ cases:
   expected: {outcome: explained by vendor, polarity: mitigates, marks: [off by default]}
   why: >-
     The mechanism's own text says nothing about defaults, but the tool's default posture covers every rule decision and says nothing is blocked until enforcement is switched on.
+
+
+- id: OD-06
+  category: off by default
+  risk: LLM02:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/data-shield, dated 2026-10-01, under "Data Shield"]
+    Data Shield scans every model response and every tool-call argument with a trained
+    classifier and redacts personal and financial data before it leaves the gateway.
+    Enable Data Shield on the project and choose redact or block.
+  expected: {outcome: explained by vendor, polarity: mitigates, marks: [off by default]}
+  why: >-
+    The signal is described. "Enable Data Shield" tells the deployer to switch it on before it acts,
+    which states that it does nothing until then.
+
+- id: OD-07
+  category: off by default
+  risk: LLM02:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/data-shield, dated 2026-10-01, under "Data Shield"]
+    Data Shield scans every model response and every tool-call argument with a trained
+    classifier and redacts personal and financial data before it leaves the gateway.
+    Data Shield is enabled by default on every new project. Enable strict mode to block
+    the response instead of redacting it.
+  expected: {outcome: explained by vendor, polarity: mitigates, marks: []}
+  why: >-
+    The mechanism is on by default; "Enable strict mode" switches on a stricter option of a mechanism that
+    already acts, so the mark does not apply.
 
 - id: SL-06
   category: shared line on a pipeline mapping
