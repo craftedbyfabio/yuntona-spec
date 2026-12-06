@@ -30,7 +30,8 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 - **Grading instructions: a setup step means off by default (regime 7, suite 2).** An instruction to
   switch a mechanism on or set it up before it acts ("Enable X", "Set to true to turn on X", "Create a
   budget") now states that the mechanism does nothing until done, unless the evidence also says it is on
-  by default. New cases OD-06 and OD-07. *Why:* grading real tools, one grader repeatedly left out
+  by default. New cases OD-06 and OD-07. Case ON-04 ("Set a hard monthly budget per agent") now expects *off by default*: under the
+  rule it is a setup step, and the instructions' own example already said "no budget until one is configured". *Why:* grading real tools, one grader repeatedly left out
   *off by default* where the evidence said "Enable …"; it was the most common reason rows went to a
   person. A change to the instructions is a change of measurement, so this starts grading regime 7,
   which must pass the §5 check before it goes live.
