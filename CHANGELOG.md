@@ -25,6 +25,21 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 ## Evidence-Graded Risk Mapping
 
+### Unreleased
+
+- **Rows with no source text are recorded by code (§2).** §2 already said such a row needs no grading;
+  the label *recorded by code* is new, so that *machine-graded* keeps meaning that two graders agreed.
+  *Why:* the reference pipeline sent these rows to both graders anyway. On the four real tools tested,
+  9 to 15 of each tool's 20 or 21 rows had no source text.
+
+- **Default posture is never a set-aside source (§2, §5).** When a grader names the tool's default
+  posture as the source it set aside, code ignores that unless the posture is dated earlier than another
+  source. *Why:* in test grading of four real tools, all seven set-aside sources the graders named were
+  one tool's default posture, beside quotes from the same release. Each sent its row to a person; in six
+  of them both graders had given the same answer. Re-routing all 324 row decisions from those runs
+  changes exactly those six, from *person* to *publish*. The grading instructions, the register
+  and the regime are unchanged.
+
 ### v0.4.1 — 2026-12-02
 
 Wording only. Nothing that affects a grade changed: the method, signal register 3, grading regime 5

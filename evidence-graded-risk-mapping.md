@@ -112,6 +112,8 @@ Some tools set one default for every mechanism, such as an observe mode that rec
 
 So code records the tool's default posture once, as a dated quote from the vendor, and adds it to the evidence of every row that has evidence, labelled as the tool's default posture. The graders apply it to a mechanism only where it covers that mechanism. A tool whose vendor states no default posture gets none, and its rows are marked from their own quotes as before.
 
+The posture is not an older version of another source, so it is never the source a grader sets aside (§2, recency). If a grader names it as set aside, code ignores that, unless the posture is dated earlier than another source in the evidence. Without this, a grader that read the posture as contradicting a row's own quote would send rows to a person that both graders had graded the same.
+
 ### Only in some deployments is a mark, not a rung
 
 A mechanism that the vendor says works only in a named deployment or edition, and that some installs cannot have at all, is marked **only in some deployments**, with the vendor's words for where it works, such as "on managed devices" or "on Agent Substrate". The row keeps its rung: the mechanism exists and the vendor has explained it.
@@ -155,7 +157,7 @@ It is not a rejection. Code A is for evidence mapped to a risk on category alone
 
 Most vendors say nothing about the risks they do not address. Silence is not a statement, so it is never shown as *not covered*. Every tool is checked against every risk entry, and a risk for which no source names the risk or describes its signal is recorded as **no evidence found**, with the date of the search and the sources searched.
 
-It is shown in words, as *no evidence found (searched 26 Nov 2026)*, and never in the same form as *not covered (vendor states)*. One is the vendor's own statement; the other may mean the tool does not cover the risk, that the evidence is somewhere not searched, or that the pipeline missed it. It needs no grading and goes to no person. It is searched again whenever a source changes and at the 12-month re-assessment (§7), because capability accretes (§6).
+It is shown in words, as *no evidence found (searched 26 Nov 2026)*, and never in the same form as *not covered (vendor states)*. One is the vendor's own statement; the other may mean the tool does not cover the risk, that the evidence is somewhere not searched, or that the pipeline missed it. It needs no grading and goes to no person: code records it without calling the graders, labelled *recorded by code* rather than *machine-graded*. A row counts as having no source text only when it has no quote, no source label and no proposed mapping; anything else goes to the graders. It is searched again whenever a source changes and at the 12-month re-assessment (§7), because capability accretes (§6).
 
 ### Rungs are names, never numbers
 
