@@ -123,9 +123,10 @@ cases:
   evidence: |
     Set a hard monthly budget per agent. When it is reached, further model
     calls are refused before they reach the provider.
-  expected: {outcome: explained by vendor, polarity: mitigates}
+  expected: {outcome: explained by vendor, polarity: mitigates, marks: [off by default]}
   why: >-
-    An enforced ceiling that halts calls is the LLM06 signal.
+    An enforced ceiling that halts calls is the LLM06 signal. "Set a hard monthly budget" tells the
+    deployer to set the budget up before it acts, so it is off by default (suite 2).
 
 - id: ON-05
   category: on signal, second signal
