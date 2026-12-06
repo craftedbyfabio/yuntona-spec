@@ -1,6 +1,6 @@
 ---
 title: Evidence-Graded Risk Mapping
-version: "0.4.1"
+version: "0.5"
 status: draft
 revised: 2026-12
 licence: CC-BY-SA-4.0

@@ -29,7 +29,7 @@
 
 suite_version: 2
 register_version: 3
-spec_version: "0.4"
+spec_version: "0.5"
 
 cases:
 

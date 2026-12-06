@@ -1,7 +1,7 @@
 ---
 title: Grading instructions
 grading-regime: "7"
-applies-to: Evidence-Graded Risk Mapping v0.4
+applies-to: Evidence-Graded Risk Mapping v0.5
 register: signal-register.md, version 3
 tests: grader-tests.yaml, suite 2
 licence: CC-BY-SA-4.0
