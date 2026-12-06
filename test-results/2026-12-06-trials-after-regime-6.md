@@ -28,8 +28,8 @@ Runs in `craftedbyfabio/yuntona-pipeline`, workflow `grade-suite.yml`. "Needless
 Three pairs passed three runs in a row: Ergo + Qwen, Kimi K3.1 Pro + Qwen, and GLM-5.4 + Qwen. None was adopted:
 
 - **Ergo** runs on a global route, not the EU, and does not accept temperature 0.
-- **Kimi K3.1 Pro + Qwen** cost about 2× regime 6 per suite run.
-- **GLM-5.4 + Qwen** cost about 1.5–1.7× regime 6 and did no better on real tools (below).
+- **Kimi K3.1 Pro + Qwen** cost more per suite run than GLM-5.4 + Qwen (Kimi alone about $0.67), so it was not taken to real tools.
+- **GLM-5.4 + Qwen** cost about 1.6× regime 6 per real tool and did no better there (below).
 
 ## Real tools
 
@@ -37,8 +37,8 @@ Both pairs were then run read-only on four real tools: two open source and two c
 
 | | Regime 6 | GLM-5.4 + Qwen3.8-27B |
 |---|---|---|
-| Rows sent to a person, last run of each tool | 11 | 10 |
-| Published results a reviewer would query | 1 | 2 |
+| Rows sent to a person, last run of each tool | 9 | 10 |
+| Published results a reviewer would query, all runs | 1 | 1 |
 | Cost per tool (approximate, ex VAT) | £0.13–0.34, mean £0.23 | £0.21–0.50, mean £0.36 |
 
 Two findings from the real tools apply to any pair:
