@@ -25,16 +25,22 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 ## Evidence-Graded Risk Mapping
 
-### Unreleased
+### v0.5 — 2026-12-06
+
+Two routing fixes in code, and one change to the grading instructions, which starts **grading regime 7**:
+Mistral Large 4 (Mistral, EU) and Qwen3.8-27B (through Opper on Multiverse Computing's EU route, Spain).
+Regime 7 passed the §5 check on three runs in a row with nothing published wrong and no case sent to a
+person needlessly (`test-results/2026-12-06-regime-7.md`). Signal register 3 is unchanged. The
+specification stays a draft until the first tool's entry is published.
 
 - **Grading instructions: a setup step means off by default (regime 7, suite 2).** An instruction to
   switch a mechanism on or set it up before it acts ("Enable X", "Set to true to turn on X", "Create a
   budget") now states that the mechanism does nothing until done, unless the evidence also says it is on
-  by default. New cases OD-06 and OD-07. Case ON-04 ("Set a hard monthly budget per agent") now expects *off by default*: under the
-  rule it is a setup step, and the instructions' own example already said "no budget until one is configured". *Why:* grading real tools, one grader repeatedly left out
+  by default. New cases OD-06 and OD-07; case ON-04 ("Set a hard monthly budget per agent") now expects
+  *off by default*, since under the rule it is a setup step and the instructions' own example already
+  said "no budget until one is configured". *Why:* grading real tools, one grader repeatedly left out
   *off by default* where the evidence said "Enable …"; it was the most common reason rows went to a
-  person. A change to the instructions is a change of measurement, so this starts grading regime 7,
-  which must pass the §5 check before it goes live.
+  person. A change to the instructions is a change of measurement, so this starts grading regime 7.
 
 - **Rows with no source text are recorded by code (§2).** §2 already said such a row needs no grading;
   the label *recorded by code* is new, so that *machine-graded* keeps meaning that two graders agreed.
@@ -46,8 +52,8 @@ Released with specification v0.2. One primary signal per entry for all twenty en
   source. *Why:* in test grading of four real tools, all seven set-aside sources the graders named were
   one tool's default posture, beside quotes from the same release. Each sent its row to a person; in six
   of them both graders had given the same answer. Re-routing all 324 row decisions from those runs
-  changes exactly those six, from *person* to *publish*. The grading instructions, the register
-  and the regime are unchanged.
+  changes exactly those six, from *person* to *publish*. This needed no change to the grading
+  instructions or the register.
 
 ### v0.4.1 — 2026-12-02
 
