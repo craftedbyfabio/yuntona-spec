@@ -112,6 +112,8 @@ Some tools set one default for every mechanism, such as an observe mode that rec
 
 So code records the tool's default posture once, as a dated quote from the vendor, and adds it to the evidence of every row that has evidence, labelled as the tool's default posture. The graders apply it to a mechanism only where it covers that mechanism. A tool whose vendor states no default posture gets none, and its rows are marked from their own quotes as before.
 
+The posture is not an older version of another source, so it is never the source a grader sets aside (§2, recency). If a grader names it as set aside, code ignores that, unless the posture is dated earlier than another source in the evidence. Without this, a grader that read the posture as contradicting a row's own quote would send rows to a person that both graders had graded the same.
+
 ### Only in some deployments is a mark, not a rung
 
 A mechanism that the vendor says works only in a named deployment or edition, and that some installs cannot have at all, is marked **only in some deployments**, with the vendor's words for where it works, such as "on managed devices" or "on Agent Substrate". The row keeps its rung: the mechanism exists and the vendor has explained it.

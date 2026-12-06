@@ -117,3 +117,15 @@ assert "graders disagree" in P.route(wa, dict(wb, entry="ASI03:2026"), [], group
 
 assert P.NEEDLESS_LIMIT == 2
 print("all pipeline checks pass")
+
+# the default posture named as set aside is ignored unless it is dated earlier than another source
+POST = "[Vendor documentation, https://x/overview, dated 2026-12-03, under \"Overview\", the tool's default posture]"
+EV4 = "[Vendor documentation, https://x/feature, dated 2026-12-03, under \"Feature\"]\nThe proxy checks every call.\n" + POST + "\nDeny by default."
+ok = {"outcome": "explained by vendor", "polarity": "mitigates", "superseded_source": None}
+assert P.route(ok, dict(ok, superseded_source=POST), [], evidence=EV4)[0] == "publish"
+assert P.route(dict(ok, superseded_source=POST), dict(ok, superseded_source=POST), [], evidence=EV4)[0] == "publish"
+OLDPOST = POST.replace("2026-12-03", "2025-01-01")
+EV5 = EV4.replace(POST, OLDPOST)
+assert P.route(ok, dict(ok, superseded_source=OLDPOST), [], evidence=EV5)[0] == "person"
+assert P.route(dict(ok, superseded_source=OLDPOST), dict(ok, superseded_source=OLDPOST), [], evidence=EV5)[0] == "publish"
+print("posture tests ok")

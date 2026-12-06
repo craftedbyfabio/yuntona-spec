@@ -25,6 +25,16 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 ## Evidence-Graded Risk Mapping
 
+### Unreleased
+
+- **Default posture is never a set-aside source (§2, §5).** When a grader names the tool's default
+  posture as the source it set aside, code ignores that unless the posture is dated earlier than another
+  source. *Why:* in test grading of four real tools, all seven set-aside sources the graders named were
+  one tool's default posture, beside quotes from the same release. Each sent its row to a person; in six
+  of them both graders had given the same answer. Re-routing all 324 row decisions from those runs
+  changes exactly those six, from *person* to *publish*. The grading instructions, the register
+  and the regime are unchanged.
+
 ### v0.4.1 — 2026-12-02
 
 Wording only. Nothing that affects a grade changed: the method, signal register 3, grading regime 5

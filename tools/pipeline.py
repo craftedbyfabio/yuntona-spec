@@ -210,6 +210,13 @@ def provably_older(label, evidence):
                for other in labels(evidence) if label_key(other) != label_key(label))
 
 
+def posture_set_aside(label, evidence):
+    """§2: the tool's default posture is the vendor's general statement, not an older version of a page.
+    A grader that names it as set aside is ignored unless it is dated earlier than another source."""
+    return bool(label) and label_key(label).endswith("the tool's default posture") \
+        and not provably_older(label, evidence)
+
+
 def code_confirmed(a, b):
     """§5: the mark is added only when both graders say true and both answers pass the checks."""
     return all(as_bool(x.get("code_confirms")) is True and not x.get("_problems") for x in (a, b))
@@ -273,9 +280,11 @@ def route(a, b, code_flags, standing=None, replaced=None, evidence="", groups=No
     same = key(a) == key(b) and same_entry(a.get("entry") or None, b.get("entry") or None, groups or {})
     if not same:
         reasons.append("graders disagree")
-    sups = {label_key(x.get("superseded_source")) for x in (a, b) if x.get("superseded_source")}
+    set_aside = [None if posture_set_aside(x.get("superseded_source"), evidence) else x.get("superseded_source")
+                 for x in (a, b)]
+    sups = {label_key(x) for x in set_aside if x}
     if sups:
-        if len(sups) > 1 or not all(x.get("superseded_source") for x in (a, b)):
+        if len(sups) > 1 or not all(set_aside):
             reasons.append("graders set aside different sources")
         elif not provably_older(a["superseded_source"], evidence):
             reasons.append("set-aside source is not dated earlier than another source")
