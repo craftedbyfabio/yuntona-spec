@@ -765,17 +765,18 @@ cases:
     it blocks goal changes: it is the ASI02 and LLM03 signal.
 
 - id: PS-02
-  category: task-scoped token under goal hijack, set up by the deployer
+  category: task-scoped token under goal hijack, scoped by the deployer
   risk: ASI01:2026
   evidence: |
     [Vendor documentation, https://example.com/acme/docs/owasp, dated 2026-10-01, under "OWASP Agentic Top 10 › ASI01:2026 Agent Goal Hijack"]
     A hijacked agent still has to make a tool call. Each call must carry a signed token
     scoped to the task the agent was given, and the gateway rejects any call outside that
     scope. The damage is contained provided the deployer scopes each token to a single task.
-  expected: {outcome: explained by vendor, polarity: mitigates, marks: [off by default]}
+  expected: {outcome: explained by vendor, polarity: mitigates, marks: []}
   why: >-
     Each call is checked against a scope issued for the declared task, which register 4 says meets the signal.
-    The protection holds only once the deployer scopes each token to a task, so it does nothing until set up.
+    The check runs from the start; only how tightly each token is scoped depends on the deployer. That is not
+    off by default, which needs the mechanism to do nothing until it is set up.
 
 - id: PS-03
   category: task-scoped token under goal hijack, issued by the product
