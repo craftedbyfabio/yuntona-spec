@@ -51,7 +51,8 @@ Released with specification v0.2. One primary signal per entry for all twenty en
   time; not advice; and errors corrected in the open. *Why:* grades are produced by AI models and close
   calls exist; readers should not take a grade for an attestation.
 - **Grading regime 9:** the same graders and instructions as regime 8, with signal register 4 and suite 3
-  (69 cases). The pass record is in `test-results/`.
+  (69 cases). It passed the §5 check on three runs in a row (67, 67 and 68 of 69, nothing published wrong,
+  one case sent to a person needlessly per run; `test-results/2026-12-08-regime-9.md`).
 
 ### v0.5 — 2026-12-06
 
