@@ -1,9 +1,9 @@
 ---
 title: Grading instructions
-grading-regime: "8"
+grading-regime: "9"
 applies-to: Evidence-Graded Risk Mapping v0.5
-register: signal-register.md, version 3
-tests: grader-tests.yaml, suite 2
+register: signal-register.md, version 4
+tests: grader-tests.yaml, suite 3
 licence: CC-BY-SA-4.0
 ---
 

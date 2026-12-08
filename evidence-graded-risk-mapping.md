@@ -1,6 +1,6 @@
 ---
 title: Evidence-Graded Risk Mapping
-version: "0.5"
+version: "0.5.1"
 status: draft
 revised: 2026-12
 licence: CC-BY-SA-4.0
@@ -20,6 +20,17 @@ It grades claims. It does not measure protection. Whether a tool actually stops 
 > [!IMPORTANT]
 > **Status: draft, published before results, deliberately.**
 > Two tools have been graded in testing; no grade has been published yet. Publishing the method first means any later grade can be checked against a standard that was fixed before the grades were known, and argued with on the method, not just on the conclusion.
+
+## Limits
+
+*What a grade is, and what it is not*
+
+- **Not an audit, certification or assurance standard.** A grade records how far a vendor's published evidence reaches against one named risk. Nobody can be certified against this specification, and a grade does not attest that a tool is secure or works as described.
+- **Evidence, not protection.** Below *tested independently*, a grade rests on what the vendor publishes and, for open-source tools, on its code at one release. Whether a tool stops an attack in a given environment can only be found by testing it there.
+- **Graded by AI, with known error.** Two AI models grade each row from fixed instructions (§5). A row publishes only when they agree. Disagreements, and rows the rules flag, go to a person and are marked *reviewed*. Both graders can still agree and be wrong, and some rows are close calls on which careful readers differ. The test suite and its published runs show how often the graders miss on cases with a known answer.
+- **A point in time.** Each grade reflects its sources as read on the date shown. Vendors change their products and pages; §7 sets when a grade is checked again.
+- **Not advice.** A grade does not recommend a product, and it does not replace a buyer's own due diligence.
+- **Errors are corrected in the open.** Anyone can report an error on a published entry, or open an issue on this specification. A correction is dated and shown on the entry it changes.
 
 ## Contents
 

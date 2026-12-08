@@ -1,6 +1,6 @@
 ---
 title: Signal register
-register-version: "3"
+register-version: "4"
 applies-to: Evidence-Graded Risk Mapping v0.2 and later
 licence: CC-BY-SA-4.0
 taxonomies:
@@ -13,7 +13,7 @@ taxonomies:
 This register names, for each risk entry, the one observable mechanism that evidence must describe before a mapping can reach **On-signal** under §2 of the specification. It is versioned separately from the specification: adding or changing a signal bumps the register version, not the specification version, and every mapping row carries both (§9).
 
 > [!IMPORTANT]
-> **Third edition.** The first edition was released with specification v0.2 on 26 November 2026, the second with v0.3 on 27 November 2026, changing ASI03:2026, and the third with v0.4 on 1 December 2026. The third adds a third primary signal to ASI06:2026, from PM6, accepted in [issue #4](https://github.com/craftedbyfabio/yuntona-spec/issues/4). Expect more corrections: open an issue citing the entry and the OWASP guideline.
+> **Fourth edition.** The first edition was released with specification v0.2 on 26 November 2026, the second with v0.3 on 27 November 2026, changing ASI03:2026, and the third with v0.4 on 1 December 2026, adding a third primary signal to ASI06:2026 from PM6, accepted in [issue #4](https://github.com/craftedbyfabio/yuntona-spec/issues/4). The fourth (December 2026) states what does not clear ASI01:2026 and ASI10:2026 for per-call policy and scope checks, and that ASI07:2026 needs replay rejection, after graders split on these on real tools. Expect more corrections: open an issue citing the entry and the OWASP guideline.
 
 ## How to read an entry
 
@@ -27,7 +27,7 @@ This register names, for each risk entry, the one observable mechanism that evid
 
 ## Shared lines
 
-These appear across many entries, phrased generically. A quoted span that states only a shared line does not reach On-signal for any entry. Where an entry's primary signal names a *specific form* of a shared line (sandboxed execution of agent-generated code for ASI05, enforced spending caps for LLM06, signed and authenticated messages for ASI07), the quote must describe that specific form.
+These appear across many entries, phrased generically. A quoted span that states only a shared line does not reach On-signal for any entry. Where an entry's primary signal names a *specific form* of a shared line (sandboxed execution of agent-generated code for ASI05, enforced spending caps for LLM06, signed and authenticated messages with replay rejection for ASI07), the quote must describe that specific form.
 
 | Code | Shared line | Where it appears (examples) |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ A red-teaming product is not a mitigation for any entry. Its output can be the *
 
 - **Primary signal.** Run-time validation of the agent's intended action against the declared goal, which pauses or blocks execution on an unexpected goal shift. This includes binding the declared goal and constraints to each execution cycle.
 - **Cites.** ASI01:2026 PM4, PM5.
-- **Does not clear.** Goal-state baselines and alerting without a pause or block (PM7, SL-LOG). Least privilege and human approval (PM2, SL-PRIV, SL-HITL). Locked system prompts (PM3) are configuration the deployer does, not a mechanism a product supplies.
+- **Does not clear.** Goal-state baselines and alerting without a pause or block (PM7, SL-LOG). Least privilege and human approval (PM2, SL-PRIV, SL-HITL). Locked system prompts (PM3) are configuration the deployer does, not a mechanism a product supplies. A policy engine that checks each tool call against rules not tied to the declared goal or task, even where the vendor says it blocks goal changes: it blocks what the rules forbid, not a goal shift, and is the ASI02:2026 and LLM03:2026 signal. A check of each call against a scope issued for the declared task does meet the signal: it binds the task's constraints to each execution cycle. *Register 4: added after graders split on whether a policy engine, or a task-scoped token checked on each call, meets the signal.*
 - **Boundary.** ASI01 is direct alteration of the agent's goals, instructions or decision pathways, "regardless of whether the manipulation occurs interactively or through pre-positioned inputs such as documents." Persistent corruption of stored context or memory is ASI06. Misalignment without active attacker control is ASI10.
 - **Considered, not chosen.** Prompt-carrier detection on connected data sources (PM6). It is the LLM01:2026 input-boundary control; a product that does only this reaches On-signal under LLM01:2026 and stays Claimed here unless its decision is tied to the active goal. *Judgement call; review.*
 - **Changed from v0.1.** v0.1 named "goal-state and tool-use-pattern baselines" (PM7). That is monitoring; under v0.2 it clears only if the deviation pauses or blocks, which is PM4.
@@ -103,9 +103,9 @@ A red-teaming product is not a mitigation for any entry. Its output can be the *
 
 ### ASI07:2026 Insecure Inter-Agent Communication
 
-- **Primary signal.** Each inter-agent message is authenticated to an agent identity and integrity-checked (signed, payload and context hashed), and replays are rejected.
+- **Primary signal.** Each inter-agent message is authenticated to an agent identity and integrity-checked (signed, payload and context hashed), and replays are rejected. All three are needed. A signature over each message is the integrity check; hashing need not be named separately.
 - **Cites.** ASI07:2026 PM1 (mutual authentication with per-agent credentials), PM2, PM3.
-- **Does not clear.** Transport encryption alone, such as generic TLS without per-agent identity (SL-ENC). Monitoring routing flows (PM7, SL-LOG).
+- **Does not clear.** Transport encryption alone, such as generic TLS without per-agent identity (SL-ENC). Monitoring routing flows (PM7, SL-LOG). Signed and authenticated messages without replay rejection: a validly signed message can be sent again. Mutual authentication when a connection is set up does not reject replayed messages. *Register 4: added after graders split on whether signed messages without replay rejection meet the signal.*
 - **Boundary.** Credential and permission misuse is ASI03; stored knowledge corruption is ASI06. ASI07 is "compromising real-time messages between agents."
 - **Considered, not chosen.** Protocol pinning and downgrade rejection (PM6); attested registries and signed agent cards (PM8). Candidates for a second primary.
 
@@ -130,7 +130,7 @@ A red-teaming product is not a mitigation for any entry. Its output can be the *
 
 - **Primary signal.** A signed behavioural manifest declaring an agent's expected capabilities, tools and goals, validated before each action, with deviation triggering containment (kill switch, credential revocation, quarantine).
 - **Cites.** ASI10:2026 PM5, PM4.
-- **Does not clear.** Immutable, signed audit logs (PM1, SL-LOG). Watchdog detection that does not trigger containment (PM3). Trust zones and sandboxes in general (PM2, SL-ISO).
+- **Does not clear.** Immutable, signed audit logs (PM1, SL-LOG). Watchdog detection that does not trigger containment (PM3). Trust zones and sandboxes in general (PM2, SL-ISO). Denying single calls outside a scope while the agent keeps running with its credentials (SL-PRIV): containment acts on the agent, by stopping it, revoking its credentials or quarantining it, not on one call. *Register 4: added after graders split on whether a scoped token that denies out-of-scope calls meets the signal.*
 - **Boundary.** The initial intrusion (LLM01, ASI01, ASI04) is mapped there. ASI10 is "the loss of behavioral integrity and governance once the drift begins."
 
 ---

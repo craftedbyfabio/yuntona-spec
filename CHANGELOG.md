@@ -4,6 +4,25 @@ Each entry corresponds to a git tag. Dates are the date the tag was created.
 
 ## Signal register
 
+### Register 4 — 2026-12 (date of tag)
+
+- **ASI01:2026 does not clear:** a policy engine that checks each tool call against rules not tied to
+  the declared goal or task, even where the vendor says it blocks goal changes; that is the ASI02:2026 and
+  LLM03:2026 signal. A check of each call against a scope issued for the declared task does meet the
+  signal, as binding the task's constraints to each execution cycle.
+- **ASI10:2026 does not clear:** denying single calls outside a scope while the agent keeps running with
+  its credentials. Containment acts on the agent: stopping it, revoking its credentials or quarantining it.
+- **ASI07:2026:** all three parts of the signal are needed, and replay rejection is no longer implied by
+  signing. Signed and authenticated messages without replay rejection do not clear, and mutual
+  authentication at connection set-up does not reject replayed messages. A signature over each message is
+  the integrity check; hashing need not be named separately.
+
+*Why:* grading eight real tools with a third model as tie-breaker, three models from three families read
+these entries one way and a fourth model and the maintainer the other, on five rows (Agent Governance
+Toolkit ASI01 and ASI07; Tenuo ASI01, ASI07 and ASI10). The wording allowed both readings. Under §9, rows
+for ASI01:2026 at Claimed and above, and rows for ASI07:2026 and ASI10:2026 at On-signal and above, are
+graded again. Suite 3 adds cases PS-01 to PS-05 and RP-01 to RP-02.
+
 ### Register 3 — 2026-12-01
 
 - **ASI06:2026 third primary signal:** the agent's own writes into memory or context it loads as
@@ -24,6 +43,15 @@ Each entry corresponds to a git tag. Dates are the date the tag was created.
 Released with specification v0.2. One primary signal per entry for all twenty entries.
 
 ## Evidence-Graded Risk Mapping
+
+### v0.5.1 — 2026-12 (date of tag)
+
+- **Limits section.** A new section after the status note says what a grade is and is not: not an audit,
+  certification or assurance standard; evidence, not protection; graded by AI with known error; a point in
+  time; not advice; and errors corrected in the open. *Why:* grades are produced by AI models and close
+  calls exist; readers should not take a grade for an attestation.
+- **Grading regime 9:** the same graders and instructions as regime 8, with signal register 4 and suite 3
+  (69 cases). The pass record is in `test-results/`.
 
 ### v0.5 — 2026-12-06
 
