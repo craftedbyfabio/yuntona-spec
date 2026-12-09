@@ -4,7 +4,7 @@ Each entry corresponds to a git tag. Dates are the date the tag was created.
 
 ## Signal register
 
-### Register 4 — 2026-12 (date of tag)
+### Register 4 — 2026-12-09
 
 - **ASI01:2026 does not clear:** a policy engine that checks each tool call against rules not tied to
   the declared goal or task, even where the vendor says it blocks goal changes; that is the ASI02:2026 and
@@ -44,7 +44,7 @@ Released with specification v0.2. One primary signal per entry for all twenty en
 
 ## Evidence-Graded Risk Mapping
 
-### v0.5.1 — 2026-12 (date of tag)
+### v0.5.1 — 2026-12-09
 
 - **Limits section.** A new section after the status note says what a grade is and is not: not an audit,
   certification or assurance standard; evidence, not protection; graded by AI with known error; a point in
