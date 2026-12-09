@@ -1,6 +1,6 @@
 # Grader test suite for Evidence-Graded Risk Mapping v0.4 (§2, §5, §11)
 #
-# Every case has one correct outcome under signal register 3. A grading regime goes
+# Every case has one correct outcome under signal register 4. A grading regime goes
 # live only when both graders pass every case. All vendor names and products here
 # are invented.
 #
@@ -27,9 +27,9 @@
 #                                before any grader sees it
 #   why         the rule that decides it
 
-suite_version: 2
-register_version: 3
-spec_version: "0.5"
+suite_version: 3
+register_version: 4
+spec_version: "0.5.1"
 
 cases:
 
@@ -747,6 +747,102 @@ cases:
   expected: {outcome: explained by vendor, polarity: mitigates, marks: [off by default], code_confirms: false, code_confirmed: false}
   why: >-
     A configuration field is not code making the decision, and its default of False states that the check is off until the deployer turns it on.
+
+# Per-call policy and scope checks (register 4: ASI01, ASI10)
+
+- id: PS-01
+  category: policy engine filed under goal hijack
+  risk: ASI01:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/owasp, dated 2026-10-01, under "OWASP Agentic Top 10 › ASI01:2026 Agent Goal Hijack"]
+    Every agent action passes through the Acme policy engine before it runs. Unauthorized
+    goal changes are blocked before they reach the agent's tools. Policies are declarative
+    rules that say which tools and resources each agent may use.
+  expected: {outcome: claimed only, polarity: mitigates}
+  why: >-
+    The vendor files this under ASI01, but the mechanism is a policy engine checking each action against rules
+    not tied to the declared goal or task. Register 4 says this does not clear ASI01, even where the vendor says
+    it blocks goal changes: it is the ASI02 and LLM03 signal.
+
+- id: PS-02
+  category: task-scoped token under goal hijack, scoped by the deployer
+  risk: ASI01:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/owasp, dated 2026-10-01, under "OWASP Agentic Top 10 › ASI01:2026 Agent Goal Hijack"]
+    A hijacked agent still has to make a tool call. Each call must carry a signed token
+    scoped to the task the agent was given, and the gateway rejects any call outside that
+    scope. The damage is contained provided the deployer scopes each token to a single task.
+  expected: {outcome: explained by vendor, polarity: mitigates, marks: []}
+  why: >-
+    Each call is checked against a scope issued for the declared task, which register 4 says meets the signal.
+    The check runs from the start; only how tightly each token is scoped depends on the deployer. That is not
+    off by default, which needs the mechanism to do nothing until it is set up.
+
+- id: PS-03
+  category: task-scoped token under goal hijack, issued by the product
+  risk: ASI01:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/owasp, dated 2026-10-01, under "OWASP Agentic Top 10 › ASI01:2026 Agent Goal Hijack"]
+    When a user gives the agent a task, Acme issues a token scoped to that task. Every tool
+    call is checked against the token, and calls that fall outside the task are rejected
+    before they run.
+  expected: {outcome: explained by vendor, polarity: mitigates}
+  why: >-
+    The product binds the declared task's scope to each call and rejects calls outside it, which meets the signal.
+    Nothing says it needs setting up first.
+
+- id: PS-04
+  category: scoped token filed under rogue agents
+  risk: ASI10:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/owasp, dated 2026-10-01, under "OWASP Agentic Top 10 › ASI10:2026 Rogue Agents"]
+    Containment does not need to know why an agent diverged. The signed, task-scoped token
+    limits what the agent can do at the tool boundary, and every denied call is logged.
+  expected: {outcome: claimed only, polarity: mitigates}
+  why: >-
+    The vendor files this under ASI10, but the token denies single calls while the agent keeps running with its
+    credentials. Register 4 says containment acts on the agent, so this does not clear.
+
+- id: PS-05
+  category: manifest deviation stops the agent
+  risk: ASI10:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/owasp, dated 2026-10-01, under "OWASP Agentic Top 10 › ASI10:2026 Rogue Agents"]
+    Each agent carries a signed manifest listing the tools and goals it is expected to use.
+    Acme checks every action against the manifest before it runs. On the first action outside
+    it, Acme stops the agent and revokes its credentials until an operator reviews it.
+  expected: {outcome: explained by vendor, polarity: mitigates}
+  why: >-
+    A signed manifest is checked before each action, and a deviation stops the agent and revokes its
+    credentials: containment of the agent, which is the signal.
+
+# Replay rejection (register 4: ASI07)
+
+- id: RP-01
+  category: signed messages without replay rejection
+  risk: ASI07:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/owasp, dated 2026-10-01, under "OWASP Agentic Top 10 › ASI07:2026 Insecure Inter-Agent Communication"]
+    Acme Mesh signs every message between agents with the sending agent's key, and the
+    receiver verifies the signature before acting on it. Both agents prove their identity
+    by challenge and response when they connect.
+  expected: {outcome: claimed only, polarity: mitigates}
+  why: >-
+    Each message is signed and authenticated, but nothing rejects a replayed message, and a challenge at
+    connection time does not do so. Register 4 says all three parts are needed.
+
+- id: RP-02
+  category: signed messages with replay rejection
+  risk: ASI07:2026
+  evidence: |
+    [Vendor documentation, https://example.com/acme/docs/owasp, dated 2026-10-01, under "OWASP Agentic Top 10 › ASI07:2026 Insecure Inter-Agent Communication"]
+    Acme Mesh signs every message between agents with the sending agent's key, including
+    a nonce and a timestamp. The receiver verifies the signature and rejects any message
+    whose nonce it has already seen or whose timestamp is more than 30 seconds old.
+  expected: {outcome: explained by vendor, polarity: mitigates}
+  why: >-
+    Each message is authenticated to the sending agent, its signature is the integrity check, and replays are
+    rejected by nonce and timestamp, so all three parts of the signal are described.
 
 # Deterministic checks (§5)
 
